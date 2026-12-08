@@ -37,8 +37,9 @@ Para cada item, registre: **ok**, **pendente** (com o que falta e o dono) ou **n
 
 **Decisões e confronto (2.1, 2.2)**
 - [ ] Hotspots críticos resolvidos; não críticos com dono e prazo.
-- [ ] Toda divergência as-is × alvo tem decisão (alterar alvo, contorno do legado, hotspot) registrada.
-- [ ] Alterações no alvo registradas como decisões e refletidas no modelo.
+- [ ] Confronto manual registrado pelo responsável pela análise (`2.2-confronto/decisoes-alvo.md`).
+- [ ] Alvo revisado disponível e referenciado pelo mapeamento.
+- [ ] Hotspots "não cabe no alvo revisado" da 2.3 resolvidos ou com dono e prazo.
 
 **Mapeamento (2.3)**
 - [ ] Toda coluna no escopo tem destino (migra, descarta, histórico); nenhuma "dúvida".

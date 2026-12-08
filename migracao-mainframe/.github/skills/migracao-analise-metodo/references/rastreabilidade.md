@@ -17,7 +17,7 @@ origem (contrato | portal | formulário | política | código | negócio)
 ```
 coluna de origem (ficha-coluna.csv)
   → grupo do as-is (grupos-atualizacao.csv) → entidade do as-is
-    → decisão de confronto (confronto-as-is-alvo.csv)
+    → decisão do confronto manual (decisoes-alvo.md)
       → atributo de destino (especificacao-mapeamento.csv)
         → regra de reconciliação (criterios-reconciliacao.md)
 ```

@@ -9,7 +9,7 @@ Descobre o que as tabelas do mainframe guardam **de fato**: o que é preenchido,
 
 ## Regras obrigatórias
 
-1. **Fase 1 é cega ao modelo-alvo.** Não abra `docs/fase-2-insumos/` e não use nomes do modelo novo. Descreva o legado com os nomes do legado. Hipóteses de significado usam o vocabulário do negócio (questionário, event storming).
+1. **Fase 1 é cega ao modelo-alvo.** Não consulte o modelo-alvo, onde quer que esteja, e não use nomes do modelo novo. Descreva o legado com os nomes do legado. Hipóteses de significado usam o vocabulário do negócio (questionário, event storming).
 2. **Dados sensíveis.** Nunca peça nem aceite no chat valores reais de CPF, CNPJ, nome, conta, endereço. Trabalhe com DDL, copybook, catálogo e **resultados agregados** (percentuais, contagens, valores de códigos). Os scripts rodam no ambiente autorizado; só o resultado agregado sai.
 3. **Não invente significado.** Se o significado de uma coluna ou código não estiver no catálogo, no copybook, num programa ou numa resposta do negócio, registre como **pergunta**, não como fato.
 4. **Toda conclusão cita a evidência**: script e resultado (ex.: "06-coocorrencia: Jaccard 0,97 com `NR_AGENCIA`").

@@ -5,11 +5,11 @@ description: "Descoberta de domínios e entidades a partir do legado como ele é
 
 # Descoberta de domínios do as-is
 
-Esta skill transforma as evidências do legado num **modelo de domínio do as-is**: que "coisas" o legado de fato gerencia, como elas se agrupam, quando nascem e mudam, e onde estão as fronteiras naturais. O resultado será confrontado com o modelo-alvo **só na Fase 2**. Ele deve ser capaz de mudar o modelo-alvo; por isso não pode ser contaminado por ele.
+Esta skill transforma as evidências do legado num **modelo de domínio do as-is**: que "coisas" o legado de fato gerencia, como elas se agrupam, quando nascem e mudam, e onde estão as fronteiras naturais. O confronto com o modelo-alvo acontece **só na Fase 2** e é **manual**, feito pelo responsável pela análise. Ele deve ser capaz de mudar o modelo-alvo; por isso não pode ser contaminado por ele.
 
 ## Regras obrigatórias
 
-1. **Cegueira ao modelo-alvo.** Não abra, não cite e não pergunte sobre `docs/fase-2-insumos/` nem sobre "o modelo novo". Se o usuário oferecer o modelo-alvo, recuse nesta fase e explique que o confronto é a subfase 2.2.
+1. **Cegueira ao modelo-alvo.** Não consulte o modelo-alvo, onde quer que esteja, não cite nem pergunte sobre "o modelo novo". Se o usuário oferecer o modelo-alvo, recuse e explique que o confronto é a subfase 2.2, feita manualmente pelo responsável pela análise, sem agente.
 2. **Vocabulário.** Nomeie grupos e entidades com:
    - termos do negócio colhidos no questionário e no event storming (`docs/entrevista-negocio/`, transcrições em `entregaveis/fase-1-analise-legado/1.4-processo-atual/`);
    - ou, sem termo de negócio, um nome descritivo neutro derivado das colunas ("Grupo BANCO-AGENCIA-PAGO").

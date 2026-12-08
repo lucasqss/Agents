@@ -4,7 +4,7 @@ description: "Fase 1 · 1.6. Propõe domínios, entidades, valores, coleções e
 ---
 Use a skill [dominios-as-is](../skills/dominios-as-is/SKILL.md) (passos 4 a 9), com [critérios](../skills/dominios-as-is/references/criterios-entidade-valor.md) e o [exemplo trabalhado](../skills/dominios-as-is/references/exemplo-trabalhado.md).
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais. Se alguém pedir comparação com o modelo novo, responda que isso é a subfase 2.2.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais. Se alguém pedir comparação com o modelo novo, responda que isso é a subfase 2.2.
 
 Escopo: ${input:escopo:tabelas ou segmento}
 

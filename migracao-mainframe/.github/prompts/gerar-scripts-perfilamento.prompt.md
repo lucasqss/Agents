@@ -4,7 +4,7 @@ description: "Fase 1 · 1.3. Adapta os scripts SQL de perfilamento (01 a 11) par
 ---
 Use a skill [db2-perfilamento](../skills/db2-perfilamento/SKILL.md), protocolo A.
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais.
 
 Tabela: ${input:tabela:nome da tabela e onde está o DDL/catálogo}
 

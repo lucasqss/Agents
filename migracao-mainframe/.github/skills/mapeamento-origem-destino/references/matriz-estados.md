@@ -19,7 +19,7 @@ combinacao_legado;qtd_registros;qtd_em_andamento;estado_pedido_destino;estado_pa
    - **migrar como encerrado/histórico**;
    - **tratamento manual** (volume pequeno e caso complexo).
 4. Combinações contraditórias: decisão do negócio (corrigir, marcar, tratar manualmente).
-5. Combinações que o destino não consegue representar: volta para a 2.2 (o alvo precisa mudar) ou vira hotspot.
+5. Combinações que o destino não consegue representar: vira hotspot "não cabe no alvo revisado", com a evidência. Quem decide se o alvo muda é o responsável pela análise, no confronto manual.
 
 ## Verificações
 

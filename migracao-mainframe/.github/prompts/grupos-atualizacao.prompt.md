@@ -4,7 +4,7 @@ description: "Fase 1 · 1.6. Consolida as evidências de QUAIS COLUNAS SÃO ATUA
 ---
 Use a skill [dominios-as-is](../skills/dominios-as-is/SKILL.md), passos 1 a 3, e a referência [evidências](../skills/dominios-as-is/references/evidencias.md).
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais.
 
 Tabela: ${input:tabela}
 

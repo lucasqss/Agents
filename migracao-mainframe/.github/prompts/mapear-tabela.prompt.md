@@ -4,7 +4,9 @@ description: "Fase 2 · 2.3. Especifica o mapeamento origem → destino de uma t
 ---
 Use a skill [mapeamento-origem-destino](../skills/mapeamento-origem-destino/SKILL.md) e as referências [decomposição](../skills/mapeamento-origem-destino/references/decomposicao.md) e [conversões](../skills/mapeamento-origem-destino/references/conversoes.md).
 
-Pré-requisito: gate 1 aprovado e confronto (2.2) feito para as entidades envolvidas.
+Pré-requisito: gate 1 aprovado e modelo-alvo revisado fornecido pelo usuário (em `entregaveis/fase-2-definicao-solucao/2.2-confronto/` ou no caminho que ele indicar). Sem ele, pare e peça. Não compare o as-is com o alvo nem proponha mudanças no alvo: o que não couber vira hotspot.
+
+Alvo revisado: ${input:alvo:caminho do modelo-alvo revisado}
 
 Tabela: ${input:tabela}
 

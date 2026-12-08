@@ -9,7 +9,7 @@ Boa parte da regra de negócio do legado não está nos dados: está nos program
 
 ## Regras obrigatórias
 
-1. **Fase 1 é cega ao modelo-alvo.** Não abra `docs/fase-2-insumos/` e não traduza nada para nomes do modelo novo. Use os nomes do código; hipóteses de significado usam o vocabulário do negócio.
+1. **Fase 1 é cega ao modelo-alvo.** Não consulte o modelo-alvo, onde quer que esteja, e não traduza nada para nomes do modelo novo. Use os nomes do código; hipóteses de significado usam o vocabulário do negócio.
 2. **Só o que está no código.** Toda afirmação cita programa, parágrafo/seção e linha. O que não estiver no trecho recebido é **pergunta**, não conclusão. Se um `COPY`, `CALL` ou `PERFORM` aponta para algo que você não recebeu, liste como "dependência não analisada".
 3. **Dados sensíveis.** Analise código e layout, nunca arquivos de dados com valores reais.
 4. **Regra ≠ validação técnica.** Separe regra de negócio (ex.: "só paga se parcelas em dia") de controle técnico (ex.: tratamento de `SQLCODE`, checkpoint). Marque com **SIS** a regra que existe por limitação do sistema (ex.: "máximo 5 pagamentos porque o layout tem `OCCURS 5`").

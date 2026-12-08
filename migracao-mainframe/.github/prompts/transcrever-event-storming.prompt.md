@@ -4,7 +4,7 @@ description: "Fase 1 · 1.4. Transcreve fotos ou notas de uma sessão de event s
 ---
 Siga o formato da seção "Depois de cada sessão" do [guia de facilitação](../../docs/event-storming/guia-facilitacao.md).
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais.
 
 Sessão: ${input:sessao:número da sessão/passada e arquivos (fotos, notas)}
 

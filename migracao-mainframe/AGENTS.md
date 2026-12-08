@@ -7,12 +7,12 @@ Este arquivo vale para qualquer agente (GitHub Copilot, Claude Code, Codex, Curs
 O projeto migra tabelas legadas do mainframe (Db2, COBOL, JCL), largas e mal modeladas, para um novo sistema em Java. A análise segue um modelo cascata com duas fases e gates formais (`docs/plano-analise-migracao.md`):
 
 - **Fase 1, Análise do legado:** inventário, perfilamento, processo atual, regras e **domínios propostos a partir do as-is**.
-- **Fase 2, Definição da solução:** confronto as-is × alvo, revisão do alvo, mapeamento, requisitos da migração, aceite e baseline.
+- **Fase 2, Definição da solução:** confronto as-is × alvo e revisão do alvo (**manuais**, feitos pelo responsável pela análise), mapeamento a partir do alvo revisado, requisitos da migração, aceite e baseline.
 
 ## Regras obrigatórias
 
 1. **Fase 1 é cega ao modelo-alvo.** Em qualquer tarefa da Fase 1:
-   - não abra nem cite `docs/fase-2-insumos/`;
+   - não consulte o modelo-alvo, onde quer que esteja;
    - não use nomes do modelo-alvo (ex.: "Processo de pagamento", "Plano de obra", "Uso de cota", "Recurso externo", "Modelo de processo");
    - não use `consorcio-bb-especialista/references/modelagem-dominio.md`, que é proposta de alvo;
    - nomeie com os nomes do legado ou com o vocabulário do negócio (questionário, event storming).
@@ -21,7 +21,8 @@ O projeto migra tabelas legadas do mainframe (Db2, COBOL, JCL), largas e mal mod
 3. **Toda afirmação tem origem:** `[CONTRATO]`, `[PORTAL]`, `[FORMULÁRIO]`, `[POLÍTICA INTERNA]`, `[CODIGO]` (com programa e linha), `[DADO]` (com script e resultado), `[NEGÓCIO]`, `[INFERÊNCIA]`. Marque **V** quando a regra varia pela versão do contrato do grupo e **SIS** quando existe por limitação do sistema atual.
 4. **Não invente** significado de coluna, código, percentual, prazo ou cláusula. Lacuna vira pergunta ou hotspot.
 5. **Salve os entregáveis** nas pastas de `entregaveis/`, usando os modelos de `modelos/`.
-6. Regras contratuais variam pela versão do contrato do grupo (data de inauguração). No código e no mapeamento, trate-as como **parâmetros versionados**, nunca como constantes.
+6. **Nenhum agente faz o confronto as-is × alvo** (2.2) nem propõe mudanças no alvo. O responsável pela análise faz isso à mão. Na Fase 2, use o alvo revisado que o usuário fornecer, como está; o que não couber nele vira hotspot.
+7. Regras contratuais variam pela versão do contrato do grupo (data de inauguração). No código e no mapeamento, trate-as como **parâmetros versionados**, nunca como constantes.
 
 ## Skills
 
@@ -36,14 +37,14 @@ As skills ficam em `.github/skills/<nome>/SKILL.md`. Leia o `SKILL.md` **antes**
 | `consorcio-bb-especialista` | 1 (só referências de regra) e 2 | Regras do pagamento e da liberação do consórcio BB: modalidades, finalidades, documentos, garantias, FGTS, versões de contrato |
 | `consorcio-regulatorio` | 1 e 2 | Lei 11.795, Res. BCB 285, normas do Bacen, compliance, LGPD |
 | `consorcio-utilizacao-credito` | 1 (só regras) e 2 | Utilização do crédito pós-contemplação: regras, garantias. Seus modelos de estados e BPMN são genéricos; na Fase 1, não os use como molde do as-is |
-| `mapeamento-origem-destino` | 2 | Confronto as-is × alvo, especificação de mapeamento, matriz de estados, conversões de dados do mainframe |
+| `mapeamento-origem-destino` | 2 | A partir do alvo revisado fornecido pelo usuário: especificação de mapeamento, matriz de estados, conversões de dados do mainframe. Não faz confronto |
 
 ## Prompts
 
 Os prompts ficam em `.github/prompts/` e são chamados com `/nome` no chat. Cada um indica a fase, a skill e o modelo de saída.
 
 - **Fase 1:** `analisar-copybook`, `analisar-programa-cobol`, `analisar-jcl`, `gerar-scripts-perfilamento`, `interpretar-perfil`, `ficha-coluna`, `grupos-atualizacao`, `propor-dominios-as-is`, `catalogar-regras`, `transcrever-event-storming`.
-- **Fase 2:** `confrontar-as-is-alvo`, `mapear-tabela`, `matriz-estados`.
+- **Fase 2:** `mapear-tabela`, `matriz-estados` (ambos exigem o alvo revisado).
 - **Gates:** `checar-gate`.
 
 ## Para incluir uma skill nova

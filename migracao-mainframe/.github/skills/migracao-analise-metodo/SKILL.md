@@ -1,6 +1,6 @@
 ---
 name: migracao-analise-metodo
-description: "Método da etapa de análise da migração do mainframe para o novo sistema Java, em modelo cascata com duas fases e gates formais: Fase 1, Análise do legado (planejamento, inventário de COBOL/JCL/Db2, perfilamento, processo atual com o negócio, catálogo de regras, domínios do as-is) e Fase 2, Definição da solução (decisões de negócio, confronto as-is × alvo, mapeamento origem → destino, requisitos da migração, critérios de aceite, rastreabilidade e baseline). Use para saber o que fazer, em que ordem, com qual skill, prompt e template, onde salvar cada entregável e como checar um gate."
+description: "Método da etapa de análise da migração do mainframe para o novo sistema Java, em modelo cascata com duas fases e gates formais: Fase 1, Análise do legado (planejamento, inventário de COBOL/JCL/Db2, perfilamento, processo atual com o negócio, catálogo de regras, domínios do as-is) e Fase 2, Definição da solução (decisões de negócio, confronto manual as-is × alvo, mapeamento origem → destino, requisitos da migração, critérios de aceite, rastreabilidade e baseline). Use para saber o que fazer, em que ordem, com qual skill, prompt e template, onde salvar cada entregável e como checar um gate."
 ---
 
 # Método da análise da migração
@@ -9,7 +9,7 @@ Ponto de entrada do kit. Diz **o que fazer, em que ordem, com que ferramenta e o
 
 ## Princípios
 
-1. **Fase 1 é cega ao modelo-alvo.** Na Fase 1 ninguém (pessoa ou agente) abre `docs/fase-2-insumos/` nem usa nomes do modelo novo. O legado é descrito como é, e os domínios do as-is nascem das evidências. O alvo só entra na Fase 2, para ser **confrontado e revisado**.
+1. **Fase 1 é cega ao modelo-alvo.** Na Fase 1 ninguém (pessoa ou agente) consulta o modelo-alvo nem usa nomes do modelo novo. O legado é descrito como é, e os domínios do as-is nascem das evidências. O alvo só entra na Fase 2, quando o responsável pela análise o **confronta e revisa manualmente**; nenhuma skill ou prompt do kit faz esse confronto.
 2. **Toda afirmação tem origem.** Rótulos: `[CONTRATO]`, `[PORTAL]`, `[FORMULÁRIO]`, `[POLÍTICA INTERNA]` (a confirmar com o negócio), `[CODIGO]` (extraída de programa, com localização), `[DADO]` (evidência do perfilamento), `[NEGÓCIO]` (dita em entrevista ou workshop, com quem e quando), `[INFERÊNCIA]`.
 3. **Marcas:** **V** = varia pela versão do contrato do grupo (data de inauguração); **SIS** = existe por limitação do sistema atual.
 4. **Dados sensíveis.** Nenhum valor real de CPF, CNPJ, nome, conta ou endereço no chat, nos entregáveis ou no repositório. Só layout, código e agregados.
@@ -38,7 +38,7 @@ Paralelismo: 1.2→1.3 (técnico) em paralelo com 1.4→1.5 (negócio). 1.6 prec
 | Subfase | Tarefas | Skill | Prompts | Templates | Pasta de saída |
 |---|---|---|---|---|---|
 | 2.1 Decisões de negócio | Resolver hotspots, decidir regras que ficam, mudam ou caem (SIS), Example Mapping | `consorcio-bb-especialista` (todas as referências) | — | `hotspots.csv`, `catalogo-regras.csv` | `2.1-decisoes/` |
-| 2.2 Confronto as-is × alvo | Comparar, classificar divergências, revisar o alvo com decisões registradas | `mapeamento-origem-destino` | `confrontar-as-is-alvo` | `confronto-as-is-alvo.csv` | `2.2-confronto/` |
+| 2.2 Confronto as-is × alvo (**manual**) | O responsável pela análise compara o modelo do as-is com o alvo, registra decisões e revisa o alvo | — (sem agente) | — | alvo revisado, `decisoes-alvo.md` (apoio opcional: `modelos/confronto-as-is-alvo.csv`) | `2.2-confronto/` |
 | 2.3 Mapeamento | Especificação coluna a coluna, de-para de códigos, decomposição, matriz de estados, inválidos | `mapeamento-origem-destino` | `mapear-tabela`, `matriz-estados` | `especificacao-mapeamento.csv`, `matriz-estados.csv` | `2.3-mapeamento/` |
 | 2.4 Requisitos da migração | Escopo de dados e histórico, estratégia de virada, pedidos em andamento, rastreio, não funcionais, LGPD, compliance | esta, `consorcio-regulatorio` | — | `requisitos-migracao.md` | `2.4-requisitos/` |
 | 2.5 Critérios de aceite | Reconciliação, amostra de referência, casos de teste | esta | — | `criterios-reconciliacao.md` | `2.5-aceite/` |

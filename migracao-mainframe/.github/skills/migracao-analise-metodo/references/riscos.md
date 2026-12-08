@@ -3,7 +3,7 @@
 | Risco | Sinal | Mitigação |
 |---|---|---|
 | Regra escondida em programa | Comportamento nos dados que nenhuma fonte de negócio explica | Analisar todos os programas que gravam as tabelas (gate 1); comparar regras do código com o catálogo |
-| Viés do modelo-alvo na Fase 1 | Entregáveis da Fase 1 com nomes do alvo; "isso vai virar X" | Fase 1 cega; `fase-2-insumos` fora do contexto; verificação no gate 1 |
+| Viés do modelo-alvo na Fase 1 | Entregáveis da Fase 1 com nomes do alvo; "isso vai virar X" | Fase 1 cega; modelo-alvo fora do kit e do contexto; verificação no gate 1 |
 | Pedidos em andamento subestimados | Matriz de estados sem coluna de ação na virada | Quantificar pedidos por estado já no perfilamento; tratar na 2.3 e 2.4 |
 | Dado inconsistente sem dono | Anomalias sem decisão | Toda anomalia com dono e volume; decisão do negócio na 2.3 |
 | Regra que varia por versão do contrato tratada como única | Regras sem marca V; colunas que nascem/morrem por ano | Pergunta obrigatória "depende da data do grupo?"; perfil por ano |

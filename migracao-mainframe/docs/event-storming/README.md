@@ -2,7 +2,7 @@
 
 Plano para conduzir, com o negócio, o event storming do pagamento do consórcio (uso da carta de crédito) nos **três segmentos**: serviços, bens móveis e imóveis. O objetivo é ligar a modelagem do sistema novo às tabelas legadas do mainframe que precisam ser migradas.
 
-O workshop é a subfase **1.4** do [plano da análise](../plano-analise-migracao.md): ele levanta o **processo como acontece hoje**. Ele **não parte do modelo-alvo nem o valida**: na Fase 1, o modelo-alvo fica fora da sala e fora do quadro. O confronto com o alvo acontece só na Fase 2 (subfase 2.2). O workshop começa pelo caso mais simples e acrescenta complexidade a cada passada; assim mostra o que é comum a todos os segmentos e o que é específico de cada um, e liga o processo às colunas do legado.
+O workshop é a subfase **1.4** do [plano da análise](../plano-analise-migracao.md): ele levanta o **processo como acontece hoje**. Ele **não parte do modelo-alvo nem o valida**: na Fase 1, o modelo-alvo fica fora da sala e fora do quadro. O confronto com o alvo acontece só na Fase 2 (subfase 2.2), feito manualmente pelo responsável pela análise. O workshop começa pelo caso mais simples e acrescenta complexidade a cada passada; assim mostra o que é comum a todos os segmentos e o que é específico de cada um, e liga o processo às colunas do legado.
 
 **Nunca conduziu um event storming?** Leia antes o [guia de facilitação](guia-facilitacao.md): preparação, materiais, o que dizer em cada etapa, como lidar com problemas e o que fazer depois. Este README trata do **conteúdo**; o guia trata da **condução**.
 
@@ -27,7 +27,7 @@ O event storming é uma das peças. Sozinho, ele modela o processo, mas não exp
 | 3 | Domain Storytelling com casos reais do legado | Especialista + técnico | 2 a 3 sessões de 2 h | Histórias que ligam colunas a conceitos |
 | 4 | Example Mapping das regras | Negócio + QA + técnico | sessões de 25 a 30 min por regra | Exemplos que viram testes de aceitação |
 | 5 | Descoberta de domínios do as-is (subfase 1.6) | Técnico, validado pelo negócio | contínuo | Grupos de dados atualizados juntos, entidades e fronteiras do legado |
-| 6 | Fase 2: confronto com o modelo-alvo, mapeamento e reconciliação | Técnico + negócio | depois do gate 1 | Ver o plano da análise |
+| 6 | Fase 2: confronto manual com o modelo-alvo, mapeamento e reconciliação | Técnico + negócio | depois do gate 1 | Ver o plano da análise |
 
 Faça o perfilamento **antes** do workshop: ele transforma perguntas abstratas em perguntas sobre dados ("esta coluna tem 7 códigos; 2 não aparecem desde 2019").
 

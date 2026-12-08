@@ -10,13 +10,13 @@ Etapa de análise, em modelo cascata, da migração das tabelas legadas do mainf
 ## Princípio: a Fase 1 é cega ao modelo-alvo
 
 Já existe um modelo-alvo (v3), mas a análise do legado **não pode ser enviesada por ele**. Na Fase 1:
-- ninguém abre `docs/fase-2-insumos/`;
+- ninguém consulta o modelo-alvo;
 - nenhum entregável usa os nomes do modelo-alvo;
 - os domínios são **propostos a partir do as-is**: quais dados são atualizados juntos, quando nascem, quem os grava, como o negócio os chama.
 
-Na Fase 2, o modelo do as-is é **confrontado** com o alvo, e o alvo é **revisado**. Espera-se que ele mude.
+Na Fase 2, o responsável pela análise **confronta manualmente** o modelo do as-is com o alvo e **revisa** o alvo. Espera-se que ele mude.
 
-Para garantia total, copie `docs/fase-2-insumos/` para o repositório do projeto só depois do gate 1.
+O modelo-alvo fica **fora do kit**. Para garantia total, não o coloque no repositório do projeto antes do gate 1.
 
 ## Sequência
 
@@ -82,9 +82,10 @@ Checklist em `.github/skills/migracao-analise-metodo/references/gates.md`. Inclu
 - **Entregáveis:** regras do processo futuro com exemplos de aceite; hotspots resolvidos.
 
 ### 2.2 Confronto as-is × alvo e revisão do alvo
-- **Tarefas:** comparar o modelo do as-is com o alvo (`docs/fase-2-insumos/modelo-alvo-v3/`); classificar cada diferença como "coincide", "diverge", "só no as-is" ou "só no alvo"; decidir, para cada divergência, entre alterar o alvo, tratar como contorno do legado ou abrir hotspot; registrar as decisões e atualizar o alvo; conferir os eventos do event storming contra os eventos do alvo; usar o gabarito do questionário (`docs/fase-2-insumos/gabarito-questionario-v3.md`) para marcar confirmações e divergências.
-- **Ferramentas:** skill `mapeamento-origem-destino`; prompt `/confrontar-as-is-alvo`.
-- **Entregáveis:** tabela de confronto, decisões sobre o alvo, alvo revisado.
+- **Execução: manual**, pelo responsável pela análise. Nenhuma skill ou prompt do kit faz o confronto.
+- **Tarefas:** comparar o modelo do as-is com o alvo; decidir, para cada divergência, entre alterar o alvo, tratar como contorno do legado ou abrir hotspot; registrar as decisões e atualizar o alvo; conferir os eventos do event storming contra os eventos do alvo.
+- **Apoio opcional:** planilha `modelos/confronto-as-is-alvo.csv`.
+- **Entregáveis:** alvo revisado e decisões sobre o alvo, salvos em `entregaveis/fase-2-definicao-solucao/2.2-confronto/`. São a entrada da 2.3.
 
 ### 2.3 Mapeamento origem → destino
 - **Tarefas:** especificação coluna a coluna; de-para de códigos; decomposição das tabelas largas; matriz de estados com ação na virada para pedidos em andamento; tratamento de registros inválidos decidido pelo negócio; parâmetros que variam por versão do contrato.

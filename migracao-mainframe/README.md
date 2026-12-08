@@ -10,18 +10,19 @@ Kit autocontido para conduzir a **etapa de análise** da migração das tabelas 
 | [`AGENTS.md`](AGENTS.md) | Regras e mapa de skills e prompts para os agentes |
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Instruções curtas que o Copilot carrega sempre |
 | [`.github/skills/`](.github/skills/) | Skills: método, COBOL/JCL, perfilamento Db2, domínios do as-is, mapeamento, e as três de domínio do consórcio |
-| [`.github/prompts/`](.github/prompts/) | 14 prompts (`/nome` no chat), um por tarefa repetitiva |
+| [`.github/prompts/`](.github/prompts/) | 13 prompts (`/nome` no chat), um por tarefa repetitiva |
 | [`modelos/`](modelos/) | Modelos (md e csv) de todos os entregáveis |
 | [`entregaveis/`](entregaveis/) | Onde os entregáveis de cada fase são salvos |
 | [`docs/event-storming/`](docs/event-storming/) | Plano e guia de facilitação do event storming (subfase 1.4) |
 | [`docs/entrevista-negocio/`](docs/entrevista-negocio/) | Questionário ao negócio (subfase 1.4) |
-| [`docs/fase-2-insumos/`](docs/fase-2-insumos/) | Modelo-alvo v3 e gabarito do questionário. **Só na Fase 2** |
 
 ## Princípio: a Fase 1 é cega ao modelo-alvo
 
-A análise do legado descreve o que existe **sem olhar para o modelo novo**. A partir das evidências, ela diz quais dados são atualizados juntos, quando nascem, quem os grava, e **propõe domínios do as-is**. O modelo-alvo só entra na Fase 2, para ser confrontado com esse resultado e revisado.
+A análise do legado descreve o que existe **sem olhar para o modelo novo**. A partir das evidências, ela diz quais dados são atualizados juntos, quando nascem, quem os grava, e **propõe domínios do as-is**. O modelo-alvo só entra na Fase 2.
 
-A regra está no `AGENTS.md`, nas instruções do Copilot, em cada skill e em cada prompt da Fase 1. É uma regra por instrução, não um bloqueio técnico. Para garantia total, não copie `docs/fase-2-insumos/` para o projeto até o gate 1.
+**O modelo-alvo não faz parte do kit, e o confronto as-is × alvo (2.2) é manual.** O responsável pela análise compara o modelo do as-is com o alvo, decide e revisa o alvo. Nenhuma skill ou prompt faz essa comparação. Depois, os prompts da Fase 2 (`/mapear-tabela`, `/matriz-estados`) partem do alvo revisado que você fornecer (por exemplo, em `entregaveis/fase-2-definicao-solucao/2.2-confronto/`).
+
+A regra está no `AGENTS.md`, nas instruções do Copilot, em cada skill e em cada prompt da Fase 1. É uma regra por instrução, não um bloqueio técnico. Para garantia total, não coloque o modelo-alvo no repositório do projeto antes do gate 1.
 
 ## Como usar no projeto
 

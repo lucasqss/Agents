@@ -1,6 +1,6 @@
 # Entregáveis da Fase 1: Análise do legado
 
-> **Fase 1 é cega ao modelo-alvo.** Nada aqui usa nomes do modelo novo nem consulta `docs/fase-2-insumos/`. Nenhum dado pessoal real.
+> **Fase 1 é cega ao modelo-alvo.** Nada aqui usa nomes do modelo novo nem consulta o modelo-alvo. Nenhum dado pessoal real.
 
 | Pasta | Subfase | Conteúdo esperado |
 |---|---|---|

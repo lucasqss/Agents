@@ -4,7 +4,7 @@ description: "Fase 1 · 1.5. Cataloga regras do processo atual com origem, vers�
 ---
 Use as skills [consorcio-bb-especialista](../skills/consorcio-bb-especialista/SKILL.md) (só as referências de regra: pagamento-liberacao, imoveis, moveis-servicos, contrato-clausulas-gerais, formularios; **não** use modelagem-dominio.md nesta fase), [consorcio-regulatorio](../skills/consorcio-regulatorio/SKILL.md) e [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md).
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais.
 
 Fonte: ${input:fonte:questionário respondido, transcrição de workshop, ficha de programa…}
 

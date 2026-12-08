@@ -4,7 +4,7 @@ description: "Fase 1 · 1.2/1.5/1.6. Analisa um programa COBOL: CRUD, colunas at
 ---
 Use a skill [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md) e as referências [padrões de regra](../skills/cobol-jcl-analise/references/padroes-regra-cobol.md) e [SQL embutido](../skills/cobol-jcl-analise/references/db2-sql-embutido.md).
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais.
 
 Programa: ${input:programa:nome do programa (abra o fonte ou cole o trecho)}
 

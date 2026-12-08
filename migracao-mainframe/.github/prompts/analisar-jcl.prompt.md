@@ -4,7 +4,7 @@ description: "Fase 1 · 1.2. Analisa um JCL: steps, programas, datasets, parâme
 ---
 Use a skill [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md) e a referência [jcl](../skills/cobol-jcl-analise/references/jcl.md).
 
-**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+**Fase 1 (análise do legado): não consulte o modelo-alvo, onde quer que esteja, e não use seus nomes.** Não use dados pessoais reais.
 
 Job: ${input:job:nome do job (abra o JCL ou cole)}
 
