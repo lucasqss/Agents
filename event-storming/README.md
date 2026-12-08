@@ -4,6 +4,8 @@ Plano para conduzir, com o negócio, o event storming do pagamento do consórcio
 
 O modelo-alvo já existe (`docs/v3/modelo-de-dominio.md` no repositório Claudio). Ele afirma que **um único processo serve a todos os segmentos e modalidades**. O workshop testa essa afirmação: começa pelo caso mais simples e acrescenta complexidade a cada passada. Também expõe o que o legado faz e o modelo ainda não cobre.
 
+**Nunca conduziu um event storming?** Leia antes o [guia de facilitação](guia-facilitacao.md): preparação, materiais, o que dizer em cada etapa, como lidar com problemas e o que fazer depois. Este README trata do **conteúdo**; o guia trata da **condução**.
+
 As regras citadas aqui vêm da skill `consorcio-bb-especialista` (repositório Claudio, `.copilot/skills/`), com o rótulo de origem que ela usa:
 
 | Rótulo | Significado |
