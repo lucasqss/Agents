@@ -1,0 +1,1 @@
+id;condicao;consequencia;expressao_original;localizacao;origem(CONTRATO|PORTAL|FORMULARIO|POLITICA_INTERNA|CODIGO|DADO|NEGOCIO|INFERENCIA);origem_ref;segmento;modalidade;varia_versao(S|N);data_corte;sis(S|N);confianca(alta|media|baixa);divergencia;decisao_fase2(mantem|muda|cai);id_decisao;observacao

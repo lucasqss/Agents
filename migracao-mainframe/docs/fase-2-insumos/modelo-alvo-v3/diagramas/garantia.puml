@@ -1,0 +1,39 @@
+@startuml garantia
+!include _estilo.iuml
+skinparam state {
+  BackgroundColor $F_MULTI
+  BorderColor #$L_MULTI
+}
+title Garantia — registro (IMV · VCL · BEM)
+
+state AGUARDANDO_CONTRATO
+state AGUARDANDO_ASSINATURAS
+state "EM_REGISTRO\n<size:9>cartório (IMV, BEM) · Detran (VCL)</size>" as EM_REGISTRO
+state EXIGENCIA
+state "EM_AJUSTE\n<size:9>proposta de alteração</size>" as EM_AJUSTE $F_MOD;line:$L_MOD
+state "DILIGENCIADO\n$AGC" as DILIGENCIADO
+state ANALISE_NOVOS_DOCUMENTOS
+state REGISTRADA $F_OK;line:$L_OK
+
+[*] --> AGUARDANDO_CONTRATO : $S passo da liquidação liberado
+AGUARDANDO_CONTRATO --> AGUARDANDO_ASSINATURAS : $B anexar contrato
+AGUARDANDO_ASSINATURAS --> EM_REGISTRO : $B $S enviar ao registro\n[contrato assinado; termo de quitação\naprovado, se havia alienação]
+EM_REGISTRO --> EXIGENCIA : $B registrar exigência\n[descrita e anexada]
+EXIGENCIA --> EM_AJUSTE : $B exigência altera dados
+EM_AJUSTE --> DILIGENCIADO : $C aceitar proposta
+EXIGENCIA --> DILIGENCIADO : $B exigência pede só documentos\n[itens apontados]
+DILIGENCIADO --> ANALISE_NOVOS_DOCUMENTOS : $C reenviar itens apontados
+ANALISE_NOVOS_DOCUMENTOS --> DILIGENCIADO : $B ainda falta algo
+ANALISE_NOVOS_DOCUMENTOS --> EM_REGISTRO : $B ok, reenviar ao órgão
+EM_REGISTRO --> REGISTRADA : $B $S registro confirmado\n[comprovante ou retorno do órgão]
+REGISTRADA --> [*]
+
+note right of EXIGENCIA
+  Executor de cada passo no modelo de processo:
+  sistema (ex.: gravame) ou backoffice (DV3-18);
+  falha da automação cai para o backoffice.
+  Sem solução: <b>reprova</b> se nenhum pagamento saiu;
+  senão, exceção manual (DV3-17).
+  Veículo: gravame no Detran, quase nunca com exigência.
+end note
+@enduml

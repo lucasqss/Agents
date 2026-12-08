@@ -1,0 +1,17 @@
+---
+mode: agent
+description: "Fase 1 · 1.2. Analisa um copybook COBOL: layout, tipos, COMP-3, REDEFINES, OCCURS e níveis 88."
+---
+Use a skill [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md) e a referência [copybook](../skills/cobol-jcl-analise/references/copybook.md).
+
+**Fase 1 (análise do legado): não abra `docs/fase-2-insumos/` e não use nomes do modelo-alvo.** Não use dados pessoais reais.
+
+Copybook: ${input:copybook:nome do copybook ou cole o conteúdo}
+
+1. Monte a tabela de campos (nível, campo, PIC, uso, bytes, posição, observação).
+2. Liste todos os níveis 88 como domínio de códigos.
+3. Explique cada REDEFINES (qual campo decide a visão, se estiver no material) e cada OCCURS (máximo, contador).
+4. Registre tipo, sinal, escala implícita e formato de data dos campos numéricos e de data.
+5. Liste perguntas e dependências não analisadas.
+
+Salve em `entregaveis/fase-1-analise-legado/1.2-inventario/layouts/<COPYBOOK>.md`.

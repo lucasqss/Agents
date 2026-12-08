@@ -1,0 +1,28 @@
+@startuml recurso-externo
+!include _estilo.iuml
+skinparam state {
+  BackgroundColor $F_IMV
+  BorderColor #$L_IMV
+}
+title Recurso externo (ex. FGTS)
+
+state AGUARDANDO_SOLICITACAO
+state EM_ANALISE_NO_ORGAO
+state EXIGENCIA
+state LIBERADO $F_OK;line:$L_OK
+state NEGADO $F_FIM;line:$L_FIM
+
+[*] --> AGUARDANDO_SOLICITACAO : $S fonte de recurso externa no processo
+AGUARDANDO_SOLICITACAO --> EM_ANALISE_NO_ORGAO : $B registrar solicitação\n[data e número]
+EM_ANALISE_NO_ORGAO --> EXIGENCIA : $B registrar exigência
+EXIGENCIA --> EM_ANALISE_NO_ORGAO : $B itens atendidos\n(com diligência e análise se envolver documentos)
+EM_ANALISE_NO_ORGAO --> LIBERADO : $B anexar comprovante de liberação
+EM_ANALISE_NO_ORGAO --> NEGADO : $B registrar negativa\n[motivo]
+LIBERADO --> [*]
+NEGADO --> [*]
+
+note right of NEGADO
+  Abre proposta de alteração (trocar a fonte
+  de recurso) ou cancelamento do processo.
+end note
+@enduml

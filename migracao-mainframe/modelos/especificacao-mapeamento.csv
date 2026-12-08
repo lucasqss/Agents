@@ -1,0 +1,1 @@
+tabela_origem;coluna_origem;ocorrencia(n do grupo repetido);entidade_destino;atributo_destino;tipo_destino;transformacao;de_para_codigos(ref);regra_validacao;tratamento_invalido;destino(migra|descarta|historico|duvida);id_regra;id_grupo_as_is;validado_por;data_validacao;observacao

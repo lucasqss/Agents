@@ -2,11 +2,11 @@
 
 Plano para conduzir, com o negócio, o event storming do pagamento do consórcio (uso da carta de crédito) nos **três segmentos**: serviços, bens móveis e imóveis. O objetivo é ligar a modelagem do sistema novo às tabelas legadas do mainframe que precisam ser migradas.
 
-O modelo-alvo já existe (`docs/v3/modelo-de-dominio.md` no repositório Claudio). Ele afirma que **um único processo serve a todos os segmentos e modalidades**. O workshop testa essa afirmação: começa pelo caso mais simples e acrescenta complexidade a cada passada. Também expõe o que o legado faz e o modelo ainda não cobre.
+O workshop é a subfase **1.4** do [plano da análise](../plano-analise-migracao.md): ele levanta o **processo como acontece hoje**. Ele **não parte do modelo-alvo nem o valida**: na Fase 1, o modelo-alvo fica fora da sala e fora do quadro. O confronto com o alvo acontece só na Fase 2 (subfase 2.2). O workshop começa pelo caso mais simples e acrescenta complexidade a cada passada; assim mostra o que é comum a todos os segmentos e o que é específico de cada um, e liga o processo às colunas do legado.
 
 **Nunca conduziu um event storming?** Leia antes o [guia de facilitação](guia-facilitacao.md): preparação, materiais, o que dizer em cada etapa, como lidar com problemas e o que fazer depois. Este README trata do **conteúdo**; o guia trata da **condução**.
 
-As regras citadas aqui vêm da skill `consorcio-bb-especialista` (repositório Claudio, `.copilot/skills/`), com o rótulo de origem que ela usa:
+As regras citadas aqui vêm da skill `consorcio-bb-especialista` ([`.github/skills/consorcio-bb-especialista/`](../../.github/skills/consorcio-bb-especialista/SKILL.md)), com o rótulo de origem que ela usa:
 
 | Rótulo | Significado |
 |---|---|
@@ -22,12 +22,12 @@ O event storming é uma das peças. Sozinho, ele modela o processo, mas não exp
 
 | # | Atividade | Quem | Duração | Saída |
 |---|---|---|---|---|
-| 1 | [Perfilamento das tabelas legadas](perfilamento-legado.md) | Técnico + DBA | 2 a 3 dias | Ficha por coluna, blocos de colunas, combinações de estado, pauta de perguntas |
+| 1 | [Perfilamento das tabelas legadas](../../.github/skills/db2-perfilamento/references/roteiro.md) | Técnico + DBA | 2 a 3 dias | Ficha por coluna, blocos de colunas, combinações de estado, pauta de perguntas |
 | 2 | **Event storming de processo** (este documento) | Negócio, operação, técnico | 5 sessões (cerca de 4 dias) | Linha do tempo de eventos, comandos, regras, hotspots |
 | 3 | Domain Storytelling com casos reais do legado | Especialista + técnico | 2 a 3 sessões de 2 h | Histórias que ligam colunas a conceitos |
 | 4 | Example Mapping das regras | Negócio + QA + técnico | sessões de 25 a 30 min por regra | Exemplos que viram testes de aceitação |
-| 5 | Matriz de mapeamento coluna → modelo | Técnico, validado pelo negócio | contínuo | Destino de cada coluna e de cada estado legado |
-| 6 | Reconciliação de amostra migrada | Técnico + negócio | por iteração | Divergências que voltam para a matriz |
+| 5 | Descoberta de domínios do as-is (subfase 1.6) | Técnico, validado pelo negócio | contínuo | Grupos de dados atualizados juntos, entidades e fronteiras do legado |
+| 6 | Fase 2: confronto com o modelo-alvo, mapeamento e reconciliação | Técnico + negócio | depois do gate 1 | Ver o plano da análise |
 
 Faça o perfilamento **antes** do workshop: ele transforma perguntas abstratas em perguntas sobre dados ("esta coluna tem 7 códigos; 2 não aparecem desde 2019").
 
@@ -40,9 +40,9 @@ A primeira passada, em **serviços**, constrói o **esqueleto**: os eventos, com
 | 1 | **Serviços** (serviços diversos, turismo) | O esqueleto: pedido, documentos, análise, aprovação, condições de pagamento, pagamento único, sobra, encerramento. Garantia **pessoal** (fiança, sem registro). Prestador PJ com CNAE compatível. NF ou contrato com duas testemunhas. Recusa pela política de crédito | `[CONTRATO-BB serviços cl. 23–24]` |
 | 2 | **Outros bens** (classe II: NF, e-commerce, ressarcimento) | Garantia **real** sobre o bem: AF escrita na NF, e o fornecedor só entrega com ela. Pagamento por **boleto** (e-commerce, D+3). **Vários itens** no mesmo pedido. **Consorciado como favorecido** (ressarcimento), com comprovantes posteriores à contemplação | `[CONTRATO-BB móveis cl. 23–24]`, `[PORTAL-BB]` |
 | 3 | **Veículos e demais bens classe I** | **Registro em órgão externo**: gravame no Detran, instrumento em cartório, TIE/TIEM. **Avaliação** (laudo de usado conforme valor e tipo). Idade máxima do bem. **Quitação de financiamento** (favorecido: credor do consorciado). Fiança dos sócios para PJ em máquinas. Energia solar: laudo da concessionária **depois** da instalação. Rebanho: GTA | `[CONTRATO-BB móveis cl. 23–24]`, `[PORTAL-BB]` |
-| 4 | **Imóvel: aquisição urbana** | Análise jurídica (Cesup), vedações do imóvel, partes relacionadas. Avaliação por credenciada, que limita a carta. Instrumento registrado no CRI com AF. **Dois favorecidos** no mesmo pedido (IQ + vendedor). **Recurso externo** (FGTS, pago pelo BB como agente do SFH). Seguros MIP e DFI. Tarifas não estornáveis | `[CONTRATO-BB imóveis cl. 24–28, 36]` |
+| 4 | **Imóvel: aquisição urbana** | Análise jurídica (Cesup), vedações do imóvel, partes relacionadas. Avaliação por credenciada, que limita a carta. Instrumento registrado no CRI com AF. **Dois favorecidos** no mesmo pedido (IQ + vendedor). **FGTS** compondo o pagamento (pago pelo BB como agente do SFH). Seguros MIP e DFI. Tarifas não estornáveis | `[CONTRATO-BB imóveis cl. 24–28, 36]` |
 | 5 | **Imóvel: demais modalidades** | Rural (terra nua + benfeitorias; FGTS vedado). Ressarcimento e quitação de imóvel (aporte **antes** do instrumento). Substituição de garantia. Bem móvel com **imóvel em garantia**: garantia e objeto do crédito como eixos independentes | `[CONTRATO-BB imóveis]`, `[FORMULÁRIO-BB]` |
-| 6 | **Obra** | **Plano de obra**: várias liberações ligadas, em etapas 50/40/10 com laudo. Regra dos 20% de obra iniciada. Terreno pago junto com a 1ª etapa. Fiscalização de obra rural (ATNI) | `[CONTRATO-BB cl. 26.2]`, `[PORTAL-BB]` |
+| 6 | **Obra** | **Várias liberações ligadas a uma mesma obra**, em etapas 50/40/10 com laudo. Regra dos 20% de obra iniciada. Terreno pago junto com a 1ª etapa. Fiscalização de obra rural (ATNI) | `[CONTRATO-BB cl. 26.2]`, `[PORTAL-BB]` |
 
 **Regra para o facilitador:** se uma passada exigir **mudar** algo do esqueleto, em vez de só acrescentar, não ajuste em silêncio. Registre a mudança e o motivo num hotspot. Essas mudanças são a prova (ou o desmentido) de que um único processo serve a todos os segmentos.
 
@@ -104,7 +104,7 @@ Eles usam o mesmo mecanismo de pagamento e provavelmente as mesmas tabelas do le
 ## Insumos para levar
 
 1. **Respostas do questionário** que divergiram entre áreas, caíram em "Outro" ou foram marcadas como *limitação do sistema atual*. Elas entram como hotspots iniciais, na passada a que pertencem. Não leia o questionário inteiro na sessão.
-2. **Resultado do perfilamento**: blocos de colunas, colunas mortas, flags de situação e combinações estranhas (passos 6 a 8 do [roteiro](perfilamento-legado.md)). Separe por segmento, se o legado tiver tabelas diferentes.
+2. **Resultado do perfilamento**: blocos de colunas, colunas mortas, flags de situação e combinações estranhas (passos 6 a 8 do [roteiro](../../.github/skills/db2-perfilamento/references/roteiro.md)). Separe por segmento, se o legado tiver tabelas diferentes.
 3. **Casos reais** do legado, com dados sensíveis mascarados. São 2 ou 3 por passada:
 
    | Passada | Casos |
@@ -120,7 +120,6 @@ Eles usam o mesmo mecanismo de pagamento e provavelmente as mesmas tabelas do le
 4. **Casos de cálculo prontos**: os exemplos resolvidos da skill (anexo C).
 5. **Hotspots já conhecidos** (anexo B), colados no quadro antes da passada correspondente.
 6. **Condições de pagamento P1 a P12** (anexo A), impressas.
-7. **Lista de eventos do modelo v3**, só com o facilitador. Ela serve de checklist no fim, não de ponto de partida (ver "Conferência com o modelo v3").
 
 ## Legenda dos post-its
 
@@ -177,7 +176,7 @@ Eles usam o mesmo mecanismo de pagamento e provavelmente as mesmas tabelas do le
 - sobra destinada;
 - pedido encerrado.
 
-As passadas seguintes devem **inserir** pivôs entre estes (avaliação concluída, garantia registrada, recurso externo liberado, etapa liberada), e não trocá-los.
+As passadas seguintes devem **inserir** pivôs entre estes (avaliação concluída, garantia registrada, FGTS liberado pela CEF, etapa liberada), e não trocá-los.
 
 **Caminhos alternativos comuns:**
 - Documento recusado ou pendente; certidão ou documento vencido antes do pagamento (imóveis: até 60 dias na data da liberação, `[CONTRATO-BB cl. 26.1 XI]`).
@@ -242,7 +241,7 @@ Modele o cálculo como política lilás + verdes, detalhe só o suficiente e man
 | 15 min | Recapitulação | Esqueleto + acréscimos de móveis |
 | 60 min | **Linha do tempo da aquisição urbana** | Inserir no esqueleto: proposta e tarifas, avaliação, análise jurídica, instrumento, registro no CRI, conferência da matrícula |
 | 60 min | **Caminhos alternativos de imóvel** | Lista abaixo |
-| 45 min | **Dois favorecidos e recurso externo** | IQ + vendedor no mesmo pedido; FGTS (ver abaixo) |
+| 45 min | **Dois favorecidos e FGTS** | IQ + vendedor no mesmo pedido; FGTS (ver abaixo) |
 | 45 min | **Condições de pagamento de imóvel** | P6 a P8 e P11 do anexo A: avaliação, registro, seguros, FGTS |
 | 30 min | **Cálculo** | Caso A do anexo C |
 | 45 min | **Casos reais e ponte com o legado** | Incluindo um grupo de versão antiga |
@@ -255,7 +254,7 @@ Modele o cálculo como política lilás + verdes, detalhe só o suficiente e man
 - saldo do IQ na data do pagamento maior que o previsto na proposta `[INFERÊNCIA]`;
 - FGTS negado ou atrasado pela CEF.
 
-**Dois favorecidos e recurso externo:**
+**Dois favorecidos e FGTS:**
 - o IQ recebe o saldo da **data efetiva** do pagamento, apurado por projeção ou pelo valor mínimo de desconto (VMD) `[PORTAL-BB]`;
 - o FGTS vai só ao vendedor, nunca ao IQ, e é pago pelo BB como agente do SFH depois que a CEF libera;
 - quando o FGTS compõe o pagamento, a carta fica condicionada à liberação dele `[CONTRATO-BB cl. 20.16]`.
@@ -278,8 +277,8 @@ Só as diferenças em relação à passada 4:
 |---|---|---|
 | 120 min | **Passada de obra** | Ver abaixo; caso C do anexo C |
 | 30 min | **O que mudou no esqueleto?** | Revisar todos os hotspots de mudança das 6 passadas |
-| 45 min | **Fronteiras** | Agrupar eventos por dono. Comparar com os agregados do v3 (Processo, Plano de obra, Pagamento, Garantia, Recurso externo, Documento, Proposta de alteração) |
-| 30 min | **Conferência com o modelo v3** | Ver seção própria |
+| 45 min | **Fronteiras observadas** | Agrupar eventos por dono (quem decide ou executa) e por ritmo (quando acontecem). Não compare com nenhum modelo: essas fronteiras são insumo da subfase 1.6 |
+| 30 min | **Ponte com o legado (fechamento)** | Revisar os post-its brancos "sem lugar" e as combinações de estado ainda não explicadas |
 | 45 min | **Hotspots** | Priorizar por votação (3 votos por pessoa). Cada hotspot sai com dono e prazo |
 
 **Passada de obra:**
@@ -309,34 +308,6 @@ Só as diferenças em relação à passada 4:
 - "Onde isso fica gravado hoje?" → gera post-it branco.
 - "Pode acontecer mais de uma vez no mesmo pedido?" → revela coleções (itens, pagamentos, etapas, vendedores, cotas).
 
-## Conferência com o modelo v3
-
-Use no fim da sessão 5, só para conferir. Eventos que o modelo v3 publica hoje:
-
-| Agregado | Eventos |
-|---|---|
-| Processo de pagamento | Processo criado, aprovado, encerrado, cancelado, expirado, reprovado |
-| Plano de obra | Plano em execução, etapa liberada, plano concluído, desfeito, interrompido |
-| Pagamento | Pagamento confirmado, pagamento devolvido |
-| Garantia | Garantia registrada |
-| Recurso externo | Recurso liberado, recurso negado |
-| Documento | Documento aprovado, documento recusado |
-| Proposta de alteração | Proposta aceita, proposta recusada |
-| Modelo de processo | Nova versão publicada |
-
-Candidatos a conferir com atenção, porque podem não estar cobertos `[INFERÊNCIA]`:
-- garantia **pessoal** aceita (fiança de serviços), que não passa por registro;
-- condições de pagamento conferidas, e pagamento suspenso por condição que falhou;
-- sobra destinada, e os pagamentos ao consorciado fora da utilização normal;
-- rendimento apurado até a véspera do pagamento;
-- tarifa cobrada, que é um pagamento à BB Consórcios;
-- eventos de fronteira: crédito disponibilizado, DFI passou a incidir, garantia baixada.
-
-Para cada diferença, registre uma das conclusões abaixo:
-- o modelo está incompleto e ganha um evento ou estado;
-- o workshop descreveu um contorno do legado, que não vira modelo;
-- falta decisão do negócio, e a diferença vira hotspot.
-
 ## Registro e entregáveis
 
 1. **Fotos** do quadro por sessão, ou o board digital exportado (Miro, Mural).
@@ -344,9 +315,9 @@ Para cada diferença, registre uma das conclusões abaixo:
 3. **Lista de mudanças no esqueleto**, com a passada que as exigiu e o motivo.
 4. **Tabela das condições de pagamento por segmento**: quais valem, onde são verificadas e quando são verificadas de novo.
 5. **Lista de hotspots priorizados**, com dono e prazo.
-6. **Tabela de ponte com o legado**: evento ou regra → coluna, código ou tela do mainframe. Ela alimenta a matriz de mapeamento coluna → modelo.
+6. **Tabela de ponte com o legado**: evento ou regra → coluna, código ou tela do mainframe. Ela alimenta a ficha por coluna e a descoberta de domínios do as-is (1.6).
 7. **Lista de regras que variam por versão do contrato**, para virar parâmetros versionados.
-8. **Diferenças em relação ao modelo v3** e a decisão de cada uma.
+8. **Fronteiras observadas** (eventos agrupados por dono e por ritmo), insumo da subfase 1.6.
 9. **Regras candidatas a Example Mapping**, com os casos reais e do anexo C que as ilustram.
 
 ---

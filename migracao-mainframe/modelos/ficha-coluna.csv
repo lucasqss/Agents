@@ -1,0 +1,1 @@
+tabela;coluna;ordinal;tipo_origem(PIC/Db2);descricao_fonte(catalogo|copybook|programa|negocio);descricao;pct_preenchido;distintos;tipo_inferido;bloco_preenchimento;grupo_mudanca;nasce_em_estado;so_modalidade;sensivel(S|N);anomalias;pergunta;resposta;quem_respondeu;situacao(conhecida|duvida|sem_uso)

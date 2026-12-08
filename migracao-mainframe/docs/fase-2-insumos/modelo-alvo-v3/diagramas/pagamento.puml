@@ -1,0 +1,34 @@
+@startuml pagamento
+!include _estilo.iuml
+title Pagamento — uma instância por beneficiário
+
+state AGUARDANDO_CONDICAO
+state REGRA_ALCADA <<choice>>
+state AGUARDANDO_APROVACAO
+state "EM_AJUSTE\n<size:9>proposta de alteração</size>" as EM_AJUSTE $F_MOD;line:$L_MOD
+state LIBERADO
+state ENVIADO
+state CONFIRMADO $F_OK;line:$L_OK
+state DEVOLVIDO $F_FIM;line:$L_FIM
+state "SUBSTITUIDO\n<size:9>novo pagamento criado</size>" as SUBSTITUIDO
+
+[*] --> AGUARDANDO_CONDICAO : $S criar na aprovação do processo
+AGUARDANDO_CONDICAO --> REGRA_ALCADA : $S pré-requisitos cumpridos\n(garantia registrada, recurso liberado,\ncota em dia, certidões válidas)
+REGRA_ALCADA --> LIBERADO : $S automático\n[registra regra e versão]
+REGRA_ALCADA --> AGUARDANDO_APROVACAO : $S exige aprovação
+AGUARDANDO_APROVACAO --> LIBERADO : $B aprovar\n(aprovador com alçada)
+AGUARDANDO_APROVACAO --> EM_AJUSTE : $B recusar\n[motivo]
+EM_AJUSTE --> REGRA_ALCADA : $C aceitar proposta\n(valor pode ter mudado)
+LIBERADO --> ENVIADO : $B $S enviar ao banco\n[dados bancários completos]
+ENVIADO --> CONFIRMADO : $S confirmação do banco
+ENVIADO --> DEVOLVIDO : $S devolução\n[motivo]
+DEVOLVIDO --> SUBSTITUIDO : $B corrigir dados bancários\n(cria novo pagamento, DV-11)
+CONFIRMADO --> [*]
+SUBSTITUIDO --> [*]
+
+note right of DEVOLVIDO
+  O consorciado não participa da correção.
+  O novo pagamento aponta para o anterior:
+  histórico de efetivados e devolvidos.
+end note
+@enduml

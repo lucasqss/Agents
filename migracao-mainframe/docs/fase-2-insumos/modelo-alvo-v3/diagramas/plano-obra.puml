@@ -1,0 +1,37 @@
+@startuml plano-obra
+' v3 — Plano de obra: agrupa as liberações (processos) de construção e reforma com ampliação.
+!include _estilo.iuml
+skinparam state {
+  BackgroundColor $F_IMV
+  BorderColor #$L_IMV
+}
+title Plano de obra (IMV: construção, reforma com ampliação)
+
+state "AGUARDANDO_PRIMEIRA_LIBERACAO\n<size:9>1º processo em andamento</size>" as AGUARDANDO_PRIMEIRA
+state "EM_EXECUCAO\n<size:9>garantia registrada; saldo a liberar</size>" as EM_EXECUCAO
+state CONCLUIDO $F_OK;line:$L_OK
+state "DESFEITO\n<size:9>nada liberado; cotas soltas</size>" as DESFEITO $F_FIM;line:$L_FIM
+state "INTERROMPIDO\n<size:9>liberado em parte; cotas soltas com saldo</size>" as INTERROMPIDO $F_FIM;line:$L_FIM
+
+[*] --> AGUARDANDO_PRIMEIRA : $C confirmar 1º pedido\n(reserva as cotas; etapas e percentuais do modelo)
+AGUARDANDO_PRIMEIRA --> EM_EXECUCAO : $S 1º processo encerrado\n(valores das etapas travados)
+AGUARDANDO_PRIMEIRA --> DESFEITO : $S 1º processo reprovado,\ncancelado ou expirado
+EM_EXECUCAO --> EM_EXECUCAO : $S processo de etapa encerrado\n[há saldo] (libera a próxima etapa)
+EM_EXECUCAO --> EM_EXECUCAO : $S processo de etapa reprovado,\ncancelado ou expirado\n(a mesma etapa pode ser pedida de novo)
+EM_EXECUCAO --> CONCLUIDO : $S última etapa encerrada\n[saldo zero; obra averbada]
+EM_EXECUCAO --> INTERROMPIDO : $B interromper\n(obra parada ou desistência;\nsem prazo automático)
+CONCLUIDO --> [*]
+DESFEITO --> [*]
+INTERROMPIDO --> [*]
+
+note right of EM_EXECUCAO
+  <b>O plano guarda o que atravessa as etapas</b>
+  - reserva das cotas até a última liberação
+  - valor total, percentuais (ex.: 50 · 40 · 10) e saldo
+  - próxima etapa permitida (uma por vez, em ordem)
+  - garantia registrada na 1ª liberação
+  Cada etapa é um <b>processo novo</b>, com fila e analista próprios.
+  Interrupção: garantia continua registrada (DV3-23).
+  Recebedor das etapas: sempre o consorciado (DV3-15).
+end note
+@enduml

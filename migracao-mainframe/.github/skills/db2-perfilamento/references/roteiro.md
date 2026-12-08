@@ -1,6 +1,8 @@
 # Perfilamento das tabelas legadas (mainframe) do pagamento do consórcio
 
-Roteiro para descobrir o que as tabelas do mainframe guardam de fato antes de mapeá-las para o modelo v3 (`docs/v3/modelo-de-dominio.md` no repositório Claudio). O resultado alimenta os workshops com o negócio e a matriz de mapeamento coluna → v3.
+Roteiro para descobrir o que as tabelas do mainframe guardam de fato. É trabalho da **Fase 1 (análise do legado)**: descreve o legado como ele é, **sem olhar para o modelo-alvo**. O resultado alimenta os workshops com o negócio, a descoberta de domínios do as-is (skill `dominios-as-is`) e, só na Fase 2, o mapeamento para o modelo novo.
+
+O SQL de cada passo também está separado em [`../scripts/`](../scripts/), pronto para rodar. Os passos 10 e 11 (mudança conjunta entre snapshots e preenchimento por estado) existem só como script.
 
 **O que se busca:** entidades achatadas numa tabela larga, grupos repetidos, flags que na verdade são estados, colunas mortas ou que mudaram de sentido com o tempo, e as perguntas concretas a levar ao negócio.
 
@@ -346,7 +348,7 @@ SELECT m.valor AS modalidade, l.coluna, o.ordinal,
  ORDER BY o.ordinal, m.valor;
 ```
 
-Uma coluna 100% preenchida numa modalidade e 0% nas outras pertence àquela modalidade: no v3 ela tende a virar caracterização do item ou parâmetro do modelo de processo, e não um campo do processo.
+Uma coluna 100% preenchida numa modalidade e 0% nas outras pertence àquela modalidade: é um dado específico de um tipo de pedido, não um dado comum a todos.
 
 **Por ano de criação**: mostra colunas que nasceram ou morreram. Isso costuma coincidir com mudança de regra ou de versão de contrato (por exemplo, dez/2023, jun/2024, dez/2024).
 
@@ -365,7 +367,7 @@ Confira o formato de `dt_criacao` antes de usar: se vier `DD.MM.AAAA`, troque `l
 
 ## 8. Estados implícitos
 
-Flags e códigos de situação, combinados, formam o **estado real** do pedido. A tabela de combinações é a base para mapear estados do legado para os estados do v3, inclusive dos processos **em andamento** na data da virada.
+Flags e códigos de situação, combinados, formam o **estado real** do pedido. A tabela de combinações é a base para descrever o ciclo de vida real do pedido no legado e, depois (Fase 2), para tratar os pedidos **em andamento** na data da virada.
 
 ```sql
 -- Troque pelas colunas de tipo FLAG/CODIGO que parecem situação
@@ -423,19 +425,6 @@ Se os valores vierem com vírgula decimal ou com escala implícita (comum em `CO
 | Combinação contraditória de flags | Dado inconsistente ou estado não documentado | "Como isso aconteceu? Como deve ser migrado?" |
 | Texto livre com padrões recorrentes | Dado estruturado escondido em observação | "Esse campo é usado para registrar o quê?" |
 
-**Pistas para o v3** (`[INFERÊNCIA]`, a confirmar com o perfil e com o negócio):
-
-| Bloco encontrado no legado | Destino provável no v3 |
-|---|---|
-| Banco, agência, conta, favorecido, data e valor pago | **Pagamento** (no v3, os dados bancários pertencem ao pagamento) |
-| Etapas, percentuais e laudos de obra | **Plano de obra** e suas etapas |
-| Matrícula, cartório, registro, gravame, alienação fiduciária | **Garantia** |
-| Matrícula/endereço do imóvel, chassi/RENAVAM, nota fiscal | **Item** (objeto do crédito) da negociação |
-| Valor e número de solicitação de FGTS | **Recurso externo** |
-| CPF/CNPJ e nome de vendedor, IQ, fiador | **Participante** com papel |
-| Cota, grupo, valor de crédito usado | **Uso de cota** |
-| Códigos de situação e flags | **Estado** do processo ou do pagamento (passo 8) |
-
 ---
 
 ## 11. Entregáveis
@@ -445,10 +434,10 @@ Se os valores vierem com vírgula decimal ou com escala implícita (comum em `CO
    - `% preenchido`, distintos e bloco;
    - pergunta ao negócio;
    - destino: migra, descarta, histórico ou dúvida;
-   - conceito v3 de destino e quem validou.
+   - grupo de atualização e hipótese de entidade (preenchidos na subfase 1.6).
 2. **Mapa de calor** de preenchimento por modalidade e por ano (passo 7).
 3. **Lista de blocos e dependências** (passo 6), com a hipótese de entidade de cada um.
-4. **Tabela de combinações de estado** (passo 8), base para mapear estados legado → v3.
+4. **Tabela de combinações de estado** (passo 8), base para descrever o ciclo de vida do pedido no legado.
 5. **Lista de violações de regra** (passo 9), que viram casos de teste da migração.
 6. **Pauta de perguntas** para os workshops, agrupada por bloco. Leve só o que o perfil não respondeu sozinho.
 
