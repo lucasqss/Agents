@@ -5,7 +5,7 @@
 | Pasta | Subfase | Conteúdo esperado |
 |---|---|---|
 | `1.1-planejamento/` | Planejamento | `plano-analise.md` |
-| `1.2-inventario/` | Inventário técnico | `inventario-fontes.md`, `matriz-crud.csv`, `fichas-programa/`, `layouts/`, `jobs/` |
+| `1.2-inventario/` | Inventário técnico | gerados pelo script: `extracao/<MODULO>/`, `matriz-crud.csv`, `layouts/`, `jobs/`, `cadeia-jobs.md`, `ddl-colunas.csv`, `inventario-extracao.md`, `fila-modulos.csv`, `conferencia-fichas.md`; feitos pelos modelos: `fichas-modulo/`, `sintese-<escopo>.md`, `inventario-fontes.md`; caminho manual: `fichas-programa/` |
 | `1.3-perfilamento/` | Perfilamento e qualidade | `ficha-coluna.csv`, `relatorio-qualidade.md`, `scripts/<tabela>/`, resultados agregados (CSV), `perguntas.md` |
 | `1.4-processo-atual/` | Processo atual | `sessao-<n>.md` (event storming), `hotspots.csv`, `glossario.md`, histórias do Domain Storytelling, questionário consolidado |
 | `1.5-regras/` | Regras atuais | `catalogo-regras.csv` |

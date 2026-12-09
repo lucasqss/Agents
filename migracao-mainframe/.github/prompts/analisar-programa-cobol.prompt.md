@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: "Fase 1 · 1.2/1.5/1.6. Analisa um programa COBOL: CRUD, colunas atualizadas juntas, regras, cálculos e constantes, com localização."
+description: "Fase 1 · 1.2/1.5/1.6 · caminho manual (modelo forte, um módulo isolado). Para muitos módulos, use /ficha-modulo e /sintetizar-modulos. Analisa um programa COBOL: CRUD, colunas atualizadas juntas, regras, cálculos e constantes, com localização."
 ---
 Use a skill [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md) e as referências [padrões de regra](../skills/cobol-jcl-analise/references/padroes-regra-cobol.md) e [SQL embutido](../skills/cobol-jcl-analise/references/db2-sql-embutido.md).
 

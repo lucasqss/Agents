@@ -10,7 +10,8 @@ Kit autocontido para conduzir a **etapa de análise** da migração das tabelas 
 | [`AGENTS.md`](AGENTS.md) | Regras e mapa de skills e prompts para os agentes |
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Instruções curtas que o Copilot carrega sempre |
 | [`.github/skills/`](.github/skills/) | Skills: método, COBOL/JCL, perfilamento Db2, domínios do as-is, mapeamento, e as três de domínio do consórcio |
-| [`.github/prompts/`](.github/prompts/) | 13 prompts (`/nome` no chat), um por tarefa repetitiva |
+| [`.github/prompts/`](.github/prompts/) | 16 prompts (`/nome` no chat), um por tarefa repetitiva |
+| [`legado/`](legado/) | Onde colocar os fontes do mainframe (COBOL, copybooks, JCL, DDL) |
 | [`modelos/`](modelos/) | Modelos (md e csv) de todos os entregáveis |
 | [`entregaveis/`](entregaveis/) | Onde os entregáveis de cada fase são salvos |
 | [`docs/event-storming/`](docs/event-storming/) | Plano e guia de facilitação do event storming (subfase 1.4) |
@@ -23,6 +24,28 @@ A análise do legado descreve o que existe **sem olhar para o modelo novo**. A p
 **O modelo-alvo não faz parte do kit, e o confronto as-is × alvo (2.2) é manual.** O responsável pela análise compara o modelo do as-is com o alvo, decide e revisa o alvo. Nenhuma skill ou prompt faz essa comparação. Depois, os prompts da Fase 2 (`/mapear-tabela`, `/matriz-estados`) partem do alvo revisado que você fornecer (por exemplo, em `entregaveis/fase-2-definicao-solucao/2.2-confronto/`).
 
 A regra está no `AGENTS.md`, nas instruções do Copilot, em cada skill e em cada prompt da Fase 1. É uma regra por instrução, não um bloqueio técnico. Para garantia total, não coloque o modelo-alvo no repositório do projeto antes do gate 1.
+
+## Qual modelo usa cada etapa
+
+O trabalho pesado e repetitivo fica com scripts e modelos menores; o modelo forte só analisa. Veja a seção "Fluxo em camadas" da skill `cobol-jcl-analise`.
+
+| Etapa | Quem faz | Ferramenta |
+|---|---|---|
+| Extração mecânica do COBOL, copybooks, JCL e DDL | script Python (sem LLM) | `extrair_cobol.py` |
+| Ficha extrativa de cada módulo | modelo menor (ex.: DeepSeek, Qwen) | `/ficha-modulo`, `/ficha-copybook-jcl` |
+| Conferência das fichas | script Python (sem LLM) | `conferir_fichas.py` |
+| Análise: unidades de trabalho, grupos, regras, domínios, perguntas | modelo forte (Claude) | `/sintetizar-modulos`, `/grupos-atualizacao`, `/catalogar-regras`, `/propor-dominios-as-is`, `/checar-gate` |
+| Interpretação de perfilamento, transcrição de workshop | modelo forte ou menor, com revisão | `/interpretar-perfil`, `/ficha-coluna`, `/transcrever-event-storming` |
+
+Sequência para os módulos COBOL:
+
+1. Coloque os fontes em `legado/` (ver [`legado/README.md`](legado/README.md)).
+2. `python3 .github/skills/cobol-jcl-analise/scripts/extrair_cobol.py legado entregaveis/fase-1-analise-legado/1.2-inventario`
+3. Com o modelo menor, `/ficha-modulo` em chats novos até a `fila-modulos.csv` não ter mais `pendente`.
+4. `python3 .github/skills/cobol-jcl-analise/scripts/conferir_fichas.py legado entregaveis/fase-1-analise-legado/1.2-inventario` e refaça (`/ficha-modulo`) as que ficarem `refazer`.
+5. Com o Claude, `/sintetizar-modulos` por tabela, job ou grupo de módulos.
+
+Requisito: Python 3, só biblioteca padrão.
 
 ## Como usar no projeto
 

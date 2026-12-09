@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: "Fase 1 · 1.2. Analisa um copybook COBOL: layout, tipos, COMP-3, REDEFINES, OCCURS e níveis 88."
+description: "Fase 1 · 1.2 · caminho manual. O extrair_cobol.py já gera o layout em layouts/; use este prompt só para interpretar um copybook. Analisa um copybook COBOL: layout, tipos, COMP-3, REDEFINES, OCCURS e níveis 88."
 ---
 Use a skill [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md) e a referência [copybook](../skills/cobol-jcl-analise/references/copybook.md).
 

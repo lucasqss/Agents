@@ -8,6 +8,6 @@ Use a skill [dominios-as-is](../skills/dominios-as-is/SKILL.md) (passos 4 a 9), 
 
 Escopo: ${input:escopo:tabelas ou segmento}
 
-Entrada: `entregaveis/fase-1-analise-legado/1.6-dominios-as-is/grupos-atualizacao.csv`, fichas de programa, ficha por coluna e transcrições do event storming (vocabulário).
+Entrada: `entregaveis/fase-1-analise-legado/1.6-dominios-as-is/grupos-atualizacao.csv`, as sínteses e fichas de `1.2-inventario/` (não o COBOL inteiro), ficha por coluna e transcrições do event storming (vocabulário).
 
 Preencha o [modelo do as-is](../../modelos/modelo-dominio-as-is.md). Cada item com evidência e confiança. Nomes só do legado ou do negócio. Salve em `entregaveis/fase-1-analise-legado/1.6-dominios-as-is/modelo-dominio-as-is.md`.

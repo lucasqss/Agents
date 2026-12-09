@@ -8,3 +8,4 @@
 - Toda afirmação sobre regra ou dado cita a origem (contrato, portal, formulário, política interna, código com linha, dado com script, negócio, inferência). Não invente significado: registre como pergunta.
 - Antes de uma tarefa, leia o `SKILL.md` indicado no `AGENTS.md` e só as referências que ele mandar abrir.
 - Salve entregáveis em `entregaveis/`, usando os modelos de `modelos/`.
+- **COBOL em camadas.** Com muitos módulos, rode `extrair_cobol.py`, faça as fichas com `/ficha-modulo` (modelo menor), confira com `conferir_fichas.py` e analise com `/sintetizar-modulos` (modelo forte), sem ler o COBOL inteiro.

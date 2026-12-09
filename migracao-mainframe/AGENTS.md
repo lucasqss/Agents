@@ -22,7 +22,8 @@ O projeto migra tabelas legadas do mainframe (Db2, COBOL, JCL), largas e mal mod
 4. **Não invente** significado de coluna, código, percentual, prazo ou cláusula. Lacuna vira pergunta ou hotspot.
 5. **Salve os entregáveis** nas pastas de `entregaveis/`, usando os modelos de `modelos/`.
 6. **Nenhum agente faz o confronto as-is × alvo** (2.2) nem propõe mudanças no alvo. O responsável pela análise faz isso à mão. Na Fase 2, use o alvo revisado que o usuário fornecer, como está; o que não couber nele vira hotspot.
-7. Regras contratuais variam pela versão do contrato do grupo (data de inauguração). No código e no mapeamento, trate-as como **parâmetros versionados**, nunca como constantes.
+7. **Modelo forte não lê o COBOL inteiro** quando há fichas conferidas: trabalhe sobre `1.2-inventario/` (resumo mecânico, fichas, CRUD) e abra só o trecho `[Lnnn]` de uma dúvida. **Modelo menor**, ao rodar `/ficha-modulo`, segue só o prompt: copia com a linha citada, não interpreta.
+8. Regras contratuais variam pela versão do contrato do grupo (data de inauguração). No código e no mapeamento, trate-as como **parâmetros versionados**, nunca como constantes.
 
 ## Skills
 
@@ -31,7 +32,7 @@ As skills ficam em `.github/skills/<nome>/SKILL.md`. Leia o `SKILL.md` **antes**
 | Skill | Fase | Quando usar |
 |---|---|---|
 | `migracao-analise-metodo` | 1 e 2 | Ponto de entrada: o que fazer, em que ordem, com que skill, prompt e template; checagem de gates |
-| `cobol-jcl-analise` | 1 | Copybooks, programas COBOL com SQL embutido, JCL: matriz CRUD, colunas gravadas juntas, regras, cálculos, cadeia de jobs |
+| `cobol-jcl-analise` | 1 | Copybooks, programas COBOL com SQL embutido, JCL: matriz CRUD, colunas gravadas juntas, regras, cálculos, cadeia de jobs. Tem o **fluxo em camadas** (script → ficha por modelo menor → conferência → síntese pelo modelo forte) e os scripts `extrair_cobol.py` e `conferir_fichas.py` |
 | `db2-perfilamento` | 1 | Catálogo Db2, scripts de perfilamento, mudança conjunta entre snapshots, preenchimento por estado, interpretação |
 | `dominios-as-is` | 1 | Juntar as evidências de atualização conjunta e propor domínios, entidades e ciclos de vida do as-is |
 | `consorcio-bb-especialista` | 1 (só referências de regra) e 2 | Regras do pagamento e da liberação do consórcio BB: modalidades, finalidades, documentos, garantias, FGTS, versões de contrato |
@@ -43,7 +44,8 @@ As skills ficam em `.github/skills/<nome>/SKILL.md`. Leia o `SKILL.md` **antes**
 
 Os prompts ficam em `.github/prompts/` e são chamados com `/nome` no chat. Cada um indica a fase, a skill e o modelo de saída.
 
-- **Fase 1:** `analisar-copybook`, `analisar-programa-cobol`, `analisar-jcl`, `gerar-scripts-perfilamento`, `interpretar-perfil`, `ficha-coluna`, `grupos-atualizacao`, `propor-dominios-as-is`, `catalogar-regras`, `transcrever-event-storming`.
+- **Fase 1, COBOL em camadas:** `ficha-modulo` e `ficha-copybook-jcl` (modelo menor, depois do script `extrair_cobol.py`), `sintetizar-modulos` (modelo forte, depois do script `conferir_fichas.py`). Ver "Fluxo em camadas" em `cobol-jcl-analise`.
+- **Fase 1:** `analisar-copybook`, `analisar-programa-cobol`, `analisar-jcl` (caminho manual, um módulo isolado), `gerar-scripts-perfilamento`, `interpretar-perfil`, `ficha-coluna`, `grupos-atualizacao`, `propor-dominios-as-is`, `catalogar-regras`, `transcrever-event-storming`.
 - **Fase 2:** `mapear-tabela`, `matriz-estados` (ambos exigem o alvo revisado).
 - **Gates:** `checar-gate`.
 

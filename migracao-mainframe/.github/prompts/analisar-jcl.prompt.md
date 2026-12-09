@@ -1,6 +1,6 @@
 ---
 mode: agent
-description: "Fase 1 · 1.2. Analisa um JCL: steps, programas, datasets, parâmetros, condições e cadeia de jobs."
+description: "Fase 1 · 1.2 · caminho manual. O extrair_cobol.py já gera jobs/ e cadeia-jobs.md; use este prompt só para interpretar um JCL. Analisa um JCL: steps, programas, datasets, parâmetros, condições e cadeia de jobs."
 ---
 Use a skill [cobol-jcl-analise](../skills/cobol-jcl-analise/SKILL.md) e a referência [jcl](../skills/cobol-jcl-analise/references/jcl.md).
 

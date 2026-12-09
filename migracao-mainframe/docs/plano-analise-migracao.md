@@ -41,8 +41,13 @@ FASE 1: ANÁLISE DO LEGADO                                 FASE 2: DEFINIÇÃO D
 ### 1.2 Inventário técnico
 - **Tarefas:** catalogar tabelas e copybooks (volume, chaves, índices, relacionamentos); analisar **todos os programas que gravam** as tabelas do escopo (matriz CRUD, colunas gravadas juntas, regras, cálculos, constantes); analisar os JCL e a cadeia de jobs, com frequência do agendador; listar interfaces externas.
 - **Responsáveis:** analistas de sistemas com apoio da sustentação do mainframe.
-- **Ferramentas:** skill `cobol-jcl-analise`; prompts `/analisar-copybook`, `/analisar-programa-cobol`, `/analisar-jcl`; script `01-catalogo-db2.sql`.
-- **Entregáveis:** inventário das fontes, fichas de programa, matriz CRUD, layouts, jobs.
+- **Fluxo em camadas** (skill `cobol-jcl-analise`):
+  1. script `extrair_cobol.py`, sem LLM: matriz CRUD, layouts, jobs, cadeia de jobs, resumo mecânico e seções de cada módulo;
+  2. `/ficha-modulo`, com modelo menor: uma ficha extrativa por módulo, com linha citada;
+  3. script `conferir_fichas.py`: confere as fichas e devolve as erradas;
+  4. `/sintetizar-modulos`, com Claude: unidades de trabalho, grupos de atualização, regras, perguntas.
+- **Ferramentas:** além do fluxo, script `01-catalogo-db2.sql`; para um módulo isolado, os prompts manuais `/analisar-copybook`, `/analisar-programa-cobol`, `/analisar-jcl`.
+- **Entregáveis:** inventário da extração, fichas de módulo conferidas, sínteses, matriz CRUD, layouts, jobs.
 
 ### 1.3 Perfilamento e qualidade dos dados
 - **Tarefas:** descarregar e carregar em PostgreSQL de análise; rodar os scripts 02 a 09; montar a ficha por coluna; classificar e quantificar anomalias; montar a pauta de perguntas.
