@@ -8,4 +8,5 @@
 - Toda afirmação sobre regra ou dado cita a origem (contrato, portal, formulário, política interna, código com linha, dado com script, negócio, inferência). Não invente significado: registre como pergunta.
 - Antes de uma tarefa, leia o `SKILL.md` indicado no `AGENTS.md` e só as referências que ele mandar abrir.
 - Salve entregáveis em `entregaveis/`, usando os modelos de `modelos/`.
-- **COBOL em camadas.** Com muitos módulos, rode `extrair_cobol.py`, faça as fichas com `/ficha-modulo` (modelo menor), confira com `conferir_fichas.py` e analise com `/sintetizar-modulos` (modelo forte), sem ler o COBOL inteiro.
+- **Legado em camadas.** Com muitos módulos, rode os extratores (`extrair_cobol.py`, `extrair_natural.py`, `extrair_generico.py`), faça as fichas com `/ficha-modulo` (modelo menor), confira com `conferir_fichas.py` e analise com `/sintetizar-modulos` (modelo forte), sem ler o fonte inteiro.
+- **Especificação do as-is (1.7).** `montar_candidatos.py` gera candidatos e cadeias; `/rascunhar-caso-uso` (modelo menor) copia; `conferir_especificacoes.py` confere; `/especificar-caso-uso`, `/especificar-ciclo-vida`, `/catalogar-integracoes`, `/visao-geral-as-is` (modelo forte) fecham. Toda afirmação cita `[OBJETO Lnnn]`, regras por `RN-nnn`, diagramas em PlantUML. Skill `requisitos-legado`.

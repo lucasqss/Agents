@@ -15,6 +15,7 @@ Gera:
     extracao/<MODULO>/meta.json            dados para o conferir_fichas.py
     layouts/<COPYBOOK>.md                  layout com bytes e posições
     jobs/<JOB>.md, cadeia-jobs.md          steps, programas, datasets e encadeamento
+    jobs.json                              o mesmo em formato estruturado (para montar_candidatos.py)
     matriz-crud.csv                        CRUD consolidado de todos os módulos
     ddl-colunas.csv                        colunas do DDL e das DCLGEN
     fila-modulos.csv                       andamento das fichas (preserva o status já gravado)
@@ -136,17 +137,31 @@ def escrever_csv(caminho, cab, linhas):
 # ---------------------------------------------------------------- formato fixo
 
 class Fonte:
-    """Linhas de um fonte COBOL em formato fixo (1-6 sequência, 7 indicador, 8-72 código)."""
+    """Linhas de um fonte.
 
-    def __init__(self, caminho):
+    formato: 'fixo' (COBOL: 1-6 sequência, 7 indicador, 8-72 código), 'livre' (COBOL sem área de
+    sequência), 'natural' (número de linha "0010 " opcional no início; comentário com * ou /*) ou
+    'generico' (texto como está). Sem formato, detecta entre 'fixo' e 'livre'.
+    """
+
+    def __init__(self, caminho, formato=None):
         self.caminho = caminho
         self.linhas, self.hash = ler_linhas(caminho)
+        if formato in ('natural', 'generico'):
+            self.formato, self.livre = formato, True
+            return
         amostra = [l for l in self.linhas if l.strip()]
         estranhas = sum(1 for l in amostra if re.search(r'[A-Za-z]', l[:6]))
         self.livre = bool(amostra) and estranhas > 0.3 * len(amostra)
+        self.formato = 'livre' if self.livre else 'fixo'
 
     def indicador(self, i):
         l = self.linhas[i - 1]
+        if self.formato == 'generico':
+            return ' '
+        if self.formato == 'natural':
+            s = re.sub(r'^\s*\d{4}\s', '', l).lstrip()
+            return '*' if s.startswith('*') or s.startswith('/*') else ' '
         if self.livre:
             s = l.lstrip()
             return '*' if s.startswith('*') else ' '
@@ -154,6 +169,8 @@ class Fonte:
 
     def codigo(self, i):
         l = self.linhas[i - 1].expandtabs(4)
+        if self.formato == 'natural':
+            return re.sub(r'^\s*\d{4}\s', '', l).rstrip()
         if self.livre:
             return l.rstrip()
         return l[7:72].rstrip() if len(l) > 7 else ''
@@ -659,6 +676,10 @@ def parse_jcl(caminho, rel):
                     if rm:
                         step['run_program'] = rm.group(1)
                     step['sysin'].append((ln, tx.strip()))
+                    if dd['nome'] == 'CMSYNIN':
+                        tok = tx.strip().upper().split()
+                        if tok and tok[0] not in ('LOGON', 'FIN', 'END', '%%') and not tok[0].startswith(('/*', '%', '*')):
+                            step.setdefault('natural', []).append(tok[0].rstrip(','))
         elif op in ('IF', 'ELSE', 'ENDIF'):
             job['steps'].append({'nome': f'({op} {oper})'.strip(), 'linha': l0, 'pgm': '', 'proc': '', 'cond': '',
                                  'parm': '', 'dds': [], 'run_program': '', 'sysin': [], 'controle': True})
@@ -688,6 +709,8 @@ def chaves(oper):
 
 
 def programa_do_step(st):
+    if st.get('natural'):
+        return st['natural'][0]
     if st['pgm'] in ('IKJEFT01', 'IKJEFT1A', 'IKJEFT1B') and st['run_program']:
         return st['run_program']
     return st['pgm'] or st['proc']
@@ -709,6 +732,8 @@ def job_md(job):
             nota.append('utilitário de ordenação; ver SYSIN (INCLUDE/OMIT filtram registros)')
         if st['run_program']:
             nota.append(f'Db2 batch via {st["pgm"]}')
+        if st.get('natural'):
+            nota.append(f'Natural batch via {st["pgm"]}: {", ".join(st["natural"])}')
         if st['parm']:
             nota.append(f'PARM={st["parm"]}')
         linhas.append((k, st['nome'], prog, st['cond'], '<br>'.join(ent), '<br>'.join(sai) + ('<br>' if sai and nota else '') + '; '.join(nota),
@@ -1077,7 +1102,44 @@ def ler_fila(caminho):
         return {row['modulo']: row for row in csv.DictReader(f, delimiter=SEP)}
 
 
-FILA_CAB = ['modulo', 'linhas', 'paragrafos', 'arquivos_secao', 'status', 'modelo', 'hash', 'observacao']
+FILA_CAB = ['modulo', 'tecnologia', 'linhas', 'paragrafos', 'arquivos_secao', 'status', 'modelo', 'hash', 'observacao']
+CRUD_CAB = ['tabela', 'coluna', 'operacao(C|R|U|D)', 'programa', 'paragrafo', 'linha', 'instrucao',
+            'condicao_gatilho', 'observacao']
+
+
+def linha_fila(fila, mod, tecnologia, linhas, paragrafos, n_arq, hash_):
+    """Linha da fila preservando status, modelo e observação já gravados."""
+    antigo = fila.get(mod)
+    status, modelo, obs = 'pendente', '', ''
+    if antigo:
+        status, modelo, obs = antigo.get('status', 'pendente'), antigo.get('modelo', ''), antigo.get('observacao', '')
+        if antigo.get('hash') and antigo.get('hash') != hash_:
+            status, obs = 'pendente', 'fonte mudou desde a ficha anterior: refaça'
+    return [mod, tecnologia, linhas, paragrafos, n_arq, status, modelo, hash_, obs]
+
+
+def gravar_fila(inv, novas, tecnologias):
+    """Grava a fila: as linhas novas substituem as das tecnologias informadas; as outras ficam."""
+    fila = ler_fila(os.path.join(inv, 'fila-modulos.csv'))
+    manter = [[row.get(c, '') if c != 'tecnologia' else (row.get('tecnologia') or 'cobol') for c in FILA_CAB]
+              for m, row in fila.items() if (row.get('tecnologia') or 'cobol') not in tecnologias]
+    novos_mods = {l[0] for l in novas}
+    manter = [l for l in manter if l[0] not in novos_mods]
+    escrever_csv(os.path.join(inv, 'fila-modulos.csv'), FILA_CAB, sorted(manter + novas))
+    return manter + novas
+
+
+def consolidar_crud(inv):
+    """matriz-crud.csv = concatenação de extracao/*/crud.csv (todas as tecnologias)."""
+    total = []
+    base = os.path.join(inv, 'extracao')
+    for mod in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        p = os.path.join(base, mod, 'crud.csv')
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as f:
+                total += list(csv.reader(f, delimiter=SEP))[1:]
+    escrever_csv(os.path.join(inv, 'matriz-crud.csv'), CRUD_CAB, total)
+    return total
 
 
 def main():
@@ -1124,8 +1186,8 @@ def main():
             if st.get('controle'):
                 continue
             prog = programa_do_step(st)
-            if prog:
-                executado_por[prog].append(f'{job["nome"]}.{st["nome"]}')
+            for pr in (st.get('natural') or ([prog] if prog else [])):
+                executado_por[pr].append(f'{job["nome"]}.{st["nome"]}')
             for d in st['dds']:
                 if not d['dsn'] or d['dsn'].startswith('&&'):
                     continue
@@ -1133,6 +1195,15 @@ def main():
                     produz[d['dsn']].append(f'{job["nome"]}.{st["nome"]} ({prog})')
                 if d['disp'] in ('SHR', 'OLD'):
                     consome[d['dsn']].append(f'{job["nome"]}.{st["nome"]} ({prog})')
+    json.dump({'jobs': [{'job': j['nome'], 'arquivo': j['arquivo'], 'steps': [
+        {'step': st['nome'], 'linha': st['linha'], 'pgm': st['pgm'], 'programas': st.get('natural') or
+         ([programa_do_step(st)] if programa_do_step(st) else []), 'cond': st['cond'],
+         'utilitario': st['pgm'] in UTILITARIOS and not st.get('natural') and not st['run_program'],
+         'dds': [{'dd': d['nome'], 'dsn': d['dsn'], 'gen': d['gen'], 'disp': d['disp'], 'linha': d['linha']}
+                 for d in st['dds']]} for st in j['steps'] if not st.get('controle')]} for j in jobs],
+        'datasets': {dsn: {'gravado_por': produz.get(dsn, []), 'lido_por': consome.get(dsn, [])}
+                     for dsn in sorted(set(produz) | set(consome))}},
+        open(os.path.join(inv, 'jobs.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     cadeia = []
     for dsn in sorted(set(produz) | set(consome)):
         cadeia.append((dsn, '<br>'.join(produz.get(dsn, [])) or '(fora dos JCLs recebidos)',
@@ -1151,6 +1222,8 @@ def main():
     # COBOL
     fontes = [Fonte(p) for p in listar(os.path.join(leg, 'cobol'))]
     modulos = {nome_modulo(f.caminho) for f in fontes}
+    # objetos de outras tecnologias também contam como "fonte encontrado"
+    modulos |= {nome_modulo(p) for sub in ('natural', 'outros') for p in listar(os.path.join(leg, sub))}
     fila = ler_fila(os.path.join(inv, 'fila-modulos.csv'))
     crud_total, linhas_fila, inv_mod = [], [], []
     chamado_por = defaultdict(list)
@@ -1167,31 +1240,36 @@ def main():
         os.makedirs(pasta, exist_ok=True)
         escrever_secoes(f, r, pasta)
         open(os.path.join(pasta, 'resumo-mecanico.md'), 'w', encoding='utf-8').write(resumo_md(r, copybooks, modulos))
-        escrever_csv(os.path.join(pasta, 'crud.csv'),
-                     ['tabela', 'coluna', 'operacao(C|R|U|D)', 'programa', 'paragrafo', 'linha', 'instrucao',
-                      'condicao_gatilho', 'observacao'], r['crud'])
+        escrever_csv(os.path.join(pasta, 'crud.csv'), CRUD_CAB, r['crud'])
         crud_total += r['crud']
-        meta = {'modulo': mod, 'fonte': r['fonte'], 'hash': r['hash'], 'linhas': r['linhas'], 'livre': r['livre'],
+        meta = {'modulo': mod, 'tecnologia': 'cobol', 'formato': f.formato, 'fonte': r['fonte'], 'hash': r['hash'],
+                'linhas': r['linhas'], 'livre': r['livre'], 'tipo': 'online' if r['cics'] else 'batch',
                 'paragrafos': [{'nome': p['nome'], 'inicio': p['inicio'], 'fim': p['fim'], 'arquivos': p['arquivos']}
-                               for p in r['paragrafos']]}
+                               for p in r['paragrafos']],
+                'executado_por': r['executado_por'],
+                'chamadas': [{'linha': i, 'paragrafo': par, 'alvo': alvo.upper(), 'tipo': tipo}
+                             for i, par, alvo, tipo in r['calls']]
+                + [{'linha': i, 'paragrafo': par, 'alvo': alvo.split(' ')[0], 'tipo': tipo}
+                   for i, par, alvo, tipo in r['perform']],
+                'dados': [{'linha': a, 'paragrafo': par, 'op': op, 'tabela': tab, 'colunas': cols, 'obs': obs}
+                          for a, b, par, op, tab, cols, obs in r['sql'] if op in ('C', 'R', 'U', 'D')]
+                + [{'linha': c[5], 'paragrafo': c[4], 'op': c[2], 'tabela': c[0], 'colunas': ['*'], 'obs': c[8]}
+                   for c in r['crud'] if c[0].startswith('VSAM:')],
+                'arquivos': [{'linha': i, 'paragrafo': par, 'op': op, 'arquivo': arq} for i, par, op, arq in r['arquivos']],
+                'selects': [{'linha': i, 'arquivo': a, 'dd': b} for i, a, b in r['selects']],
+                'marcos': [{'linha': i, 'paragrafo': par, 'marco': m} for i, par, m in r['marcos']],
+                'cics': [{'linha': i, 'paragrafo': par, 'comando': v, 'alvo': al} for i, par, v, al in r['cics_ops']],
+                'mensagens': []}
         json.dump(meta, open(os.path.join(pasta, 'meta.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        antigo = fila.get(mod)
-        status, modelo, obs = 'pendente', '', ''
-        if antigo:
-            status, modelo, obs = antigo.get('status', 'pendente'), antigo.get('modelo', ''), antigo.get('observacao', '')
-            if antigo.get('hash') and antigo.get('hash') != r['hash']:
-                status, obs = 'pendente', 'fonte mudou desde a ficha anterior: refaça'
         n_arq = sum(len(p['arquivos']) for p in r['paragrafos'])
-        linhas_fila.append([mod, r['linhas'], len(r['paragrafos']), n_arq, status, modelo, r['hash'], obs])
+        linhas_fila.append(linha_fila(fila, mod, 'cobol', r['linhas'], len(r['paragrafos']), n_arq, r['hash']))
         tabs = sorted({c[0] for c in r['crud'] if c[2] in ('C', 'U', 'D')})
         inv_mod.append((mod, r['linhas'], len(r['paragrafos']), 'online' if r['cics'] else 'batch',
                         ', '.join(tabs), ', '.join(r['executado_por']), ', '.join(sorted(set(chamado_por.get(mod, [])))),
                         ', '.join(sorted({c[2] for c in r['calls']}))))
-    escrever_csv(os.path.join(inv, 'matriz-crud.csv'),
-                 ['tabela', 'coluna', 'operacao(C|R|U|D)', 'programa', 'paragrafo', 'linha', 'instrucao',
-                  'condicao_gatilho', 'observacao'], crud_total)
+    consolidar_crud(inv)
     escrever_csv(os.path.join(inv, 'ddl-colunas.csv'), ['tabela', 'coluna', 'tipo', 'linha', 'arquivo'], ddl)
-    escrever_csv(os.path.join(inv, 'fila-modulos.csv'), FILA_CAB, sorted(linhas_fila))
+    gravar_fila(inv, linhas_fila, {'cobol'})
 
     nao_achados_call = sorted({alvo for _, r in resultados for _, _, alvo, _ in r['calls'] if alvo.upper() not in modulos})
     nao_achados_copy = sorted({n for _, r in resultados for _, n, _ in r['copies']
@@ -1214,7 +1292,7 @@ def main():
         f'- Programas executados pelos JCLs sem fonte: {", ".join(progs_jcl) or "nenhum"}\n',
         f'- Copybooks sem fonte: {", ".join(nao_achados_copy) or "nenhum"}\n',
         f'- Tabelas usadas no SQL sem DDL: {", ".join(tabs_sem_ddl) or "nenhuma"}\n']))
-    pend = sum(1 for l in linhas_fila if l[4] in ('pendente', 'refazer'))
+    pend = sum(1 for l in linhas_fila if l[5] in ('pendente', 'refazer'))
     print(f'{len(fontes)} programas, {len(copybooks)} copybooks, {len(jobs)} JCL, {len(crud_total)} linhas de CRUD. '
           f'Fila: {pend} módulo(s) pendente(s) ou a refazer. Saída em {inv}')
 

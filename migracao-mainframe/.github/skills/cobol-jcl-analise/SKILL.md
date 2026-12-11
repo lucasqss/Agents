@@ -32,6 +32,8 @@ Detalhes:
 - **Testes:** `python3 .github/skills/cobol-jcl-analise/scripts/testes/testar.py` roda tudo sobre fontes sintéticos.
 - **Limites do script:** parsing por linhas e expressões regulares. PROCs de JCL não são expandidas, `COPY REPLACING` não é aplicado, SQL dinâmico não é resolvido. Tudo isso aparece em "Não reconhecido" ou em "Dependências não encontradas".
 
+**Natural, outras tecnologias e especificação:** objetos Natural (Adabas e Natural SQL) e tecnologias sem extrator próprio são extraídos pelos scripts da skill [requisitos-legado](../requisitos-legado/SKILL.md), no mesmo formato (fila, `meta.json`, `crud.csv`, `secoes/`), e as fichas e a conferência funcionam igual. Para transformar a análise em casos de uso, ciclo de vida, integrações e diagramas de sequência do as-is (subfase 1.7), use essa skill.
+
 O protocolo abaixo (A, B, C) continua valendo como **caminho manual**, para um módulo isolado analisado direto por um modelo forte, e como referência do que a camada 2 deve concluir.
 
 ## Protocolo

@@ -1,0 +1,5 @@
+id;nome;ator;gatilho;candidatos;objetos_entrada;entidades;regras;integracoes;status(rascunho|conferido|refazer|validado|descartado);validado_por;observacao
+UC-01;Liberar pagamento do pedido;Usuário;menu MENUPAG opção 2;C-002;PAGLIB;PEDIDO;RN-001, RN-002;INT-001;rascunho;;
+UC-02;Consultar pagamento;Usuário;menu MENUPAG opção 1;C-001;PAGCONS;PEDIDO;;;descartado;;fora do exemplo de teste
+UC-03;Gerar remessa;Agendador;menu MENUPAG opção 3 e job JOBNAT1;C-003, C-005;PAGREL;PEDIDO;;;descartado;;fora do exemplo de teste
+UC-04;Processar movimento;Agendador;jobs JOBPAG1 e JOBPAG2 e transação PGMPAG02;C-004, C-006, C-007;PGMPAG01;PEDIDO;;;descartado;;fora do exemplo de teste

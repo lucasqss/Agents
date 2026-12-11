@@ -4,9 +4,9 @@ Este arquivo vale para qualquer agente (GitHub Copilot, Claude Code, Codex, Curs
 
 ## Contexto
 
-O projeto migra tabelas legadas do mainframe (Db2, COBOL, JCL), largas e mal modeladas, para um novo sistema em Java. A análise segue um modelo cascata com duas fases e gates formais (`docs/plano-analise-migracao.md`):
+O projeto migra tabelas legadas do mainframe (Db2, Adabas, COBOL, Natural, JCL), largas e mal modeladas, para um novo sistema em Java. A análise segue um modelo cascata com duas fases e gates formais (`docs/plano-analise-migracao.md`):
 
-- **Fase 1, Análise do legado:** inventário, perfilamento, processo atual, regras e **domínios propostos a partir do as-is**.
+- **Fase 1, Análise do legado:** inventário, perfilamento, processo atual, regras, **domínios propostos a partir do as-is** e **especificação do as-is** (casos de uso, ciclo de vida, integrações, diagramas PlantUML).
 - **Fase 2, Definição da solução:** confronto as-is × alvo e revisão do alvo (**manuais**, feitos pelo responsável pela análise), mapeamento a partir do alvo revisado, requisitos da migração, aceite e baseline.
 
 ## Regras obrigatórias
@@ -22,7 +22,8 @@ O projeto migra tabelas legadas do mainframe (Db2, COBOL, JCL), largas e mal mod
 4. **Não invente** significado de coluna, código, percentual, prazo ou cláusula. Lacuna vira pergunta ou hotspot.
 5. **Salve os entregáveis** nas pastas de `entregaveis/`, usando os modelos de `modelos/`.
 6. **Nenhum agente faz o confronto as-is × alvo** (2.2) nem propõe mudanças no alvo. O responsável pela análise faz isso à mão. Na Fase 2, use o alvo revisado que o usuário fornecer, como está; o que não couber nele vira hotspot.
-7. **Modelo forte não lê o COBOL inteiro** quando há fichas conferidas: trabalhe sobre `1.2-inventario/` (resumo mecânico, fichas, CRUD) e abra só o trecho `[Lnnn]` de uma dúvida. **Modelo menor**, ao rodar `/ficha-modulo`, segue só o prompt: copia com a linha citada, não interpreta.
+7. **Modelo forte não lê o fonte inteiro** (COBOL, Natural ou outro) quando há fichas conferidas: trabalhe sobre `1.2-inventario/` (resumo mecânico, fichas, CRUD, cadeias) e abra só o trecho `[Lnnn]` de uma dúvida. **Modelo menor**, ao rodar `/ficha-modulo` ou `/rascunhar-caso-uso`, segue só o prompt: copia com a linha citada, não interpreta.
+9. **Especificação do as-is (1.7):** toda afirmação sobre o sistema cita `[OBJETO Lnnn]`; regras são citadas pelo ID `RN-nnn` do catálogo, nunca copiadas; casos de uso `UC-nn`, integrações `INT-nnn`; todo candidato `C-nnn`/`I-nnn` termina coberto ou descartado com motivo; diagramas em PlantUML.
 8. Regras contratuais variam pela versão do contrato do grupo (data de inauguração). No código e no mapeamento, trate-as como **parâmetros versionados**, nunca como constantes.
 
 ## Skills
@@ -33,6 +34,7 @@ As skills ficam em `.github/skills/<nome>/SKILL.md`. Leia o `SKILL.md` **antes**
 |---|---|---|
 | `migracao-analise-metodo` | 1 e 2 | Ponto de entrada: o que fazer, em que ordem, com que skill, prompt e template; checagem de gates |
 | `cobol-jcl-analise` | 1 | Copybooks, programas COBOL com SQL embutido, JCL: matriz CRUD, colunas gravadas juntas, regras, cálculos, cadeia de jobs. Tem o **fluxo em camadas** (script → ficha por modelo menor → conferência → síntese pelo modelo forte) e os scripts `extrair_cobol.py` e `conferir_fichas.py` |
+| `requisitos-legado` | 1 | Especificação do sistema atual a partir do legado (Natural, COBOL, JCL e outras tecnologias; Adabas e Db2): candidatos a caso de uso por menu, transação e job, casos de uso, ciclo de vida, regras por ID, integrações, visão geral, diagramas PlantUML. Scripts `extrair_natural.py`, `extrair_generico.py`, `montar_candidatos.py`, `conferir_especificacoes.py` |
 | `db2-perfilamento` | 1 | Catálogo Db2, scripts de perfilamento, mudança conjunta entre snapshots, preenchimento por estado, interpretação |
 | `dominios-as-is` | 1 | Juntar as evidências de atualização conjunta e propor domínios, entidades e ciclos de vida do as-is |
 | `consorcio-bb-especialista` | 1 (só referências de regra) e 2 | Regras do pagamento e da liberação do consórcio BB: modalidades, finalidades, documentos, garantias, FGTS, versões de contrato |
@@ -44,7 +46,8 @@ As skills ficam em `.github/skills/<nome>/SKILL.md`. Leia o `SKILL.md` **antes**
 
 Os prompts ficam em `.github/prompts/` e são chamados com `/nome` no chat. Cada um indica a fase, a skill e o modelo de saída.
 
-- **Fase 1, COBOL em camadas:** `ficha-modulo` e `ficha-copybook-jcl` (modelo menor, depois do script `extrair_cobol.py`), `sintetizar-modulos` (modelo forte, depois do script `conferir_fichas.py`). Ver "Fluxo em camadas" em `cobol-jcl-analise`.
+- **Fase 1, legado em camadas:** `ficha-modulo` e `ficha-copybook-jcl` (modelo menor, depois dos extratores), `sintetizar-modulos` (modelo forte, depois do script `conferir_fichas.py`). Ver "Fluxo em camadas" em `cobol-jcl-analise`.
+- **Fase 1, especificação do as-is (1.7):** `rascunhar-caso-uso` (modelo menor, depois do `montar_candidatos.py`), `especificar-caso-uso`, `especificar-ciclo-vida`, `catalogar-integracoes`, `visao-geral-as-is` (modelo forte, conferidos pelo `conferir_especificacoes.py`). Ver a skill `requisitos-legado`.
 - **Fase 1:** `analisar-copybook`, `analisar-programa-cobol`, `analisar-jcl` (caminho manual, um módulo isolado), `gerar-scripts-perfilamento`, `interpretar-perfil`, `ficha-coluna`, `grupos-atualizacao`, `propor-dominios-as-is`, `catalogar-regras`, `transcrever-event-storming`.
 - **Fase 2:** `mapear-tabela`, `matriz-estados` (ambos exigem o alvo revisado).
 - **Gates:** `checar-gate`.

@@ -10,4 +10,4 @@ Fonte: ${input:fonte:questionário respondido, transcrição de workshop, ficha 
 
 Para regras do código com muitos módulos, use `/sintetizar-modulos`, que já grava no catálogo a partir das fichas conferidas. Aqui, não abra o COBOL inteiro: use as fichas de `1.2-inventario/fichas-modulo/` e o `resumo-mecanico.md`.
 
-Para cada regra: condição, consequência, origem com referência, segmento/modalidade, V (com data de corte), SIS, confiança. Quando código, contrato, portal e prática divergirem, registre a divergência; não escolha. Use o [modelo](../../modelos/catalogo-regras.csv) e salve em `entregaveis/fase-1-analise-legado/1.5-regras/catalogo-regras.csv`.
+Para cada regra: condição, consequência, origem com referência, segmento/modalidade, V (com data de corte), SIS, confiança. Quando código, contrato, portal e prática divergirem, registre a divergência; não escolha. Cada regra tem ID `RN-nnn` (três dígitos, sequencial, nunca reaproveitado): os casos de uso e os ciclos de vida da subfase 1.7 citam a regra por esse ID. Use o [modelo](../../modelos/catalogo-regras.csv) e salve em `entregaveis/fase-1-analise-legado/1.5-regras/catalogo-regras.csv`.

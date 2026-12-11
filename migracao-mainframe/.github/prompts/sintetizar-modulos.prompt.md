@@ -21,7 +21,7 @@ Escopo: ${input:escopo:tabela, job ou lista de módulos}
 
 1. **Unidades de trabalho.** Com os marcos (COMMIT, SYNCPOINT, RETURN), o grafo de PERFORM e a cadeia de jobs, diga o que é gravado junto por **registro de entrada** (batch: COMMIT em laço é checkpoint) ou por transação (CICS).
 2. **Grupos de atualização (E1).** Uma linha por coluna gravada em [grupos-atualizacao.csv](../../modelos/grupos-atualizacao.csv), com `fonte = programa`, a instrução e a unidade de trabalho.
-3. **Regras.** Para cada condição e mudança de situação das fichas: separe regra de negócio, controle técnico e SIS (limitação do sistema). Uma linha por regra de negócio em [catalogo-regras.csv](../../modelos/catalogo-regras.csv), origem `CODIGO`, localização `MODULO [Lnnn]`. Constante de negócio vira candidata a parâmetro; marque **V** se puder variar pela versão do contrato.
+3. **Regras.** Para cada condição e mudança de situação das fichas: separe regra de negócio, controle técnico e SIS (limitação do sistema). Uma linha por regra de negócio em [catalogo-regras.csv](../../modelos/catalogo-regras.csv), com ID `RN-nnn` (próximo livre), origem `CODIGO`, localização `MODULO [Lnnn]`. Constante de negócio vira candidata a parâmetro; marque **V** se puder variar pela versão do contrato.
 4. **Ciclo de vida observado.** Valores de situação, quem grava cada um e em que condição (sem nomes do alvo).
 5. **Perguntas e hotspots** em [hotspots.csv](../../modelos/hotspots.csv): significado de código, dependência não encontrada, conflito entre módulos.
 

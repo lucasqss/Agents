@@ -29,6 +29,13 @@ Para cada item, registre: **ok**, **pendente** (com o que falta e o dono) ou **n
 - [ ] **Nenhum entregável da Fase 1 usa o vocabulário do modelo-alvo** (verificação por busca de termos e por revisão).
 - [ ] Modelo do as-is apresentado e validado pelo negócio.
 
+**Especificação do as-is (1.7)**
+- [ ] Todo candidato a caso de uso (`C-nnn`) está num caso de uso, numa fusão ou num descarte com motivo; todo candidato a integração (`I-nnn`) está no catálogo de integrações.
+- [ ] `conferir_especificacoes.py` sem erros (citações, IDs de regra, caso de uso e integração, PlantUML).
+- [ ] Casos de uso e ciclos de vida validados pelo negócio (status `validado`, com quem validou).
+- [ ] Toda integração tem direção, meio, parceiro e casos de uso (ou pergunta com dono).
+- [ ] Visão geral do as-is com mapa de funcionalidades, tecnologias encontradas e o que não foi analisado.
+
 **Geral**
 - [ ] Hotspots com dono e prazo.
 - [ ] Nenhum dado sensível real nos entregáveis.

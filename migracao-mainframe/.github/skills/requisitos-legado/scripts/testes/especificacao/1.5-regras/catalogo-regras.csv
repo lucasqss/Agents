@@ -1,0 +1,3 @@
+id;condicao;consequencia;expressao_original;localizacao;origem(CONTRATO|PORTAL|FORMULARIO|POLITICA_INTERNA|CODIGO|DADO|NEGOCIO|INFERENCIA);origem_ref;segmento;modalidade;varia_versao(S|N);data_corte;sis(S|N);confianca(alta|media|baixa);divergencia;decisao_fase2(mantem|muda|cai);id_decisao;observacao
+RN-001;pedido não está em aberto;recusa a liberação;IF CD-SIT NE 'A';PAGLIB L11;CODIGO;;;;N;;N;alta;;;;exemplo sintético
+RN-002;valor do crédito abaixo do mínimo;recusa a liberação;IF VL-CREDITO < #VL-MINIMO;PAGLIB L15;CODIGO;;;;N;;S;media;;;;exemplo sintético

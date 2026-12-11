@@ -1,0 +1,7 @@
+DB: 250 FILE: 15  - PAG-PEDIDO
+T L DB Name                              F Leng  S D Remark
+- - -- -------------------------------- - ----  - - ------
+  1 AA NR-PEDIDO                         N  9.0    D
+  1 AB CD-SIT                            A    1      SITUACAO DO PEDIDO
+  1 AC VL-CREDITO                        P 11.2
+  1 AD DT-LIBERACAO                      D    4

@@ -1,0 +1,3 @@
+id;nome;direcao(entrada|saida);meio(arquivo|MQ|CICS|web service|FTP/NDM|CALL externo|outro);identificador;sistema_parceiro;layout;frequencia;casos_uso;candidatos;onde;status(rascunho|conferido|refazer|validado|descartado);validado_por;observacao
+INT-001;Aviso de liberação ao sistema de pagamentos;saida;MQ;MQPUT;sistema de pagamentos (a confirmar);#NR-PEDIDO;a cada liberação;UC-01;I-004;PAGLIB L25;rascunho;;
+INT-002;Demais interfaces;;;;;;;;I-001, I-002, I-003, I-005, I-006;;descartado;;fora do exemplo de teste

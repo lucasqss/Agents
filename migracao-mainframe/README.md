@@ -1,6 +1,6 @@
 # Kit de análise da migração do mainframe: pagamento do consórcio
 
-Kit autocontido para conduzir a **etapa de análise** da migração das tabelas legadas do mainframe (Db2, COBOL, JCL) do pagamento do consórcio BB para o novo sistema em Java. Ele foi feito para ser usado com o **GitHub Copilot** (modo agente) e funciona com outros agentes que leem `AGENTS.md`.
+Kit autocontido para conduzir a **etapa de análise** da migração das tabelas legadas do mainframe (Db2, Adabas, COBOL, Natural, JCL) do pagamento do consórcio BB para o novo sistema em Java. Ele foi feito para ser usado com o **GitHub Copilot** (modo agente) e funciona com outros agentes que leem `AGENTS.md`.
 
 ## O que tem aqui
 
@@ -9,9 +9,9 @@ Kit autocontido para conduzir a **etapa de análise** da migração das tabelas 
 | [`docs/plano-analise-migracao.md`](docs/plano-analise-migracao.md) | **Comece aqui.** O plano: duas fases, subfases, tarefas, entregáveis, gates, riscos |
 | [`AGENTS.md`](AGENTS.md) | Regras e mapa de skills e prompts para os agentes |
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Instruções curtas que o Copilot carrega sempre |
-| [`.github/skills/`](.github/skills/) | Skills: método, COBOL/JCL, perfilamento Db2, domínios do as-is, mapeamento, e as três de domínio do consórcio |
-| [`.github/prompts/`](.github/prompts/) | 16 prompts (`/nome` no chat), um por tarefa repetitiva |
-| [`legado/`](legado/) | Onde colocar os fontes do mainframe (COBOL, copybooks, JCL, DDL) |
+| [`.github/skills/`](.github/skills/) | Skills: método, COBOL/JCL, requisitos do legado (Natural e outras tecnologias, casos de uso), perfilamento Db2, domínios do as-is, mapeamento, e as três de domínio do consórcio |
+| [`.github/prompts/`](.github/prompts/) | 21 prompts (`/nome` no chat), um por tarefa repetitiva |
+| [`legado/`](legado/) | Onde colocar os fontes do mainframe (COBOL, copybooks, JCL, DDL, Natural, outras tecnologias) |
 | [`modelos/`](modelos/) | Modelos (md e csv) de todos os entregáveis |
 | [`entregaveis/`](entregaveis/) | Onde os entregáveis de cada fase são salvos |
 | [`docs/event-storming/`](docs/event-storming/) | Plano e guia de facilitação do event storming (subfase 1.4) |
@@ -27,23 +27,33 @@ A regra está no `AGENTS.md`, nas instruções do Copilot, em cada skill e em ca
 
 ## Qual modelo usa cada etapa
 
-O trabalho pesado e repetitivo fica com scripts e modelos menores; o modelo forte só analisa. Veja a seção "Fluxo em camadas" da skill `cobol-jcl-analise`.
+O trabalho pesado e repetitivo fica com scripts e modelos menores; o modelo forte só analisa. Veja a seção "Fluxo em camadas" das skills `cobol-jcl-analise` e `requisitos-legado`.
 
 | Etapa | Quem faz | Ferramenta |
 |---|---|---|
 | Extração mecânica do COBOL, copybooks, JCL e DDL | script Python (sem LLM) | `extrair_cobol.py` |
+| Extração mecânica do Natural (Adabas e Natural SQL) e de outras tecnologias | script Python (sem LLM) | `extrair_natural.py`, `extrair_generico.py` |
+| Candidatos a caso de uso e integração, cadeias de chamadas, esqueletos de sequência | script Python (sem LLM) | `montar_candidatos.py` |
 | Ficha extrativa de cada módulo | modelo menor (ex.: DeepSeek, Qwen) | `/ficha-modulo`, `/ficha-copybook-jcl` |
 | Conferência das fichas | script Python (sem LLM) | `conferir_fichas.py` |
+| Rascunho de caso de uso (cópia da cadeia e das fichas) | modelo menor | `/rascunhar-caso-uso` |
+| Conferência da especificação | script Python (sem LLM) | `conferir_especificacoes.py` |
+| Especificação do as-is: casos de uso, ciclo de vida, integrações, visão geral | modelo forte (Claude) | `/especificar-caso-uso`, `/especificar-ciclo-vida`, `/catalogar-integracoes`, `/visao-geral-as-is` |
 | Análise: unidades de trabalho, grupos, regras, domínios, perguntas | modelo forte (Claude) | `/sintetizar-modulos`, `/grupos-atualizacao`, `/catalogar-regras`, `/propor-dominios-as-is`, `/checar-gate` |
 | Interpretação de perfilamento, transcrição de workshop | modelo forte ou menor, com revisão | `/interpretar-perfil`, `/ficha-coluna`, `/transcrever-event-storming` |
 
-Sequência para os módulos COBOL:
+Sequência para os fontes:
 
 1. Coloque os fontes em `legado/` (ver [`legado/README.md`](legado/README.md)).
-2. `python3 .github/skills/cobol-jcl-analise/scripts/extrair_cobol.py legado entregaveis/fase-1-analise-legado/1.2-inventario`
+2. Extração, da raiz do kit (com `I=entregaveis/fase-1-analise-legado/1.2-inventario`):
+   - `python3 .github/skills/cobol-jcl-analise/scripts/extrair_cobol.py legado $I` (sempre primeiro: lê os JCLs);
+   - `python3 .github/skills/requisitos-legado/scripts/extrair_natural.py legado $I` (se houver `legado/natural/`);
+   - `python3 .github/skills/requisitos-legado/scripts/extrair_generico.py legado $I --tecnologia <nome>` (uma vez por pasta de `legado/outros/`);
+   - `python3 .github/skills/requisitos-legado/scripts/montar_candidatos.py $I`.
 3. Com o modelo menor, `/ficha-modulo` em chats novos até a `fila-modulos.csv` não ter mais `pendente`.
 4. `python3 .github/skills/cobol-jcl-analise/scripts/conferir_fichas.py legado entregaveis/fase-1-analise-legado/1.2-inventario` e refaça (`/ficha-modulo`) as que ficarem `refazer`.
 5. Com o Claude, `/sintetizar-modulos` por tabela, job ou grupo de módulos.
+6. Especificação do as-is (1.7): `/rascunhar-caso-uso` com o modelo menor, um candidato por chat; `python3 .github/skills/requisitos-legado/scripts/conferir_especificacoes.py legado $I entregaveis/fase-1-analise-legado/1.7-especificacao-as-is`; com o Claude, `/especificar-caso-uso`, `/especificar-ciclo-vida`, `/catalogar-integracoes`, `/visao-geral-as-is`; depois, validação com o negócio.
 
 Requisito: Python 3, só biblioteca padrão.
 
@@ -63,6 +73,7 @@ Requisito: Python 3, só biblioteca padrão.
 | `migracao-analise-metodo` | nova | 1 e 2 |
 | `cobol-jcl-analise` | nova | 1 |
 | `db2-perfilamento` | nova (roteiro de perfilamento + scripts testados em PostgreSQL 16) | 1 |
+| `requisitos-legado` | nova | 1 |
 | `dominios-as-is` | nova | 1 |
 | `mapeamento-origem-destino` | nova | 2 |
 | `consorcio-bb-especialista` | cópia da skill do repositório Claudio | 1 (regras) e 2 |

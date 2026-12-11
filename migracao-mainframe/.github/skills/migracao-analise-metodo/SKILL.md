@@ -1,6 +1,6 @@
 ---
 name: migracao-analise-metodo
-description: "Método da etapa de análise da migração do mainframe para o novo sistema Java, em modelo cascata com duas fases e gates formais: Fase 1, Análise do legado (planejamento, inventário de COBOL/JCL/Db2, perfilamento, processo atual com o negócio, catálogo de regras, domínios do as-is) e Fase 2, Definição da solução (decisões de negócio, confronto manual as-is × alvo, mapeamento origem → destino, requisitos da migração, critérios de aceite, rastreabilidade e baseline). Use para saber o que fazer, em que ordem, com qual skill, prompt e template, onde salvar cada entregável e como checar um gate."
+description: "Método da etapa de análise da migração do mainframe para o novo sistema Java, em modelo cascata com duas fases e gates formais: Fase 1, Análise do legado (planejamento, inventário de COBOL/Natural/JCL/Db2/Adabas, perfilamento, processo atual com o negócio, catálogo de regras, domínios do as-is, especificação do as-is com casos de uso, ciclo de vida e integrações) e Fase 2, Definição da solução (decisões de negócio, confronto manual as-is × alvo, mapeamento origem → destino, requisitos da migração, critérios de aceite, rastreabilidade e baseline). Use para saber o que fazer, em que ordem, com qual skill, prompt e template, onde salvar cada entregável e como checar um gate."
 ---
 
 # Método da análise da migração
@@ -27,11 +27,12 @@ Ponto de entrada do kit. Diz **o que fazer, em que ordem, com que ferramenta e o
 | 1.4 Processo atual | Questionário, event storming, Domain Storytelling | `consorcio-bb-especialista` (só referências de regra) | `transcrever-event-storming` | `hotspots.csv` | `1.4-processo-atual/` |
 | 1.5 Regras atuais | Catálogo com origem, V, SIS; regras do código; divergências entre fontes | `cobol-jcl-analise`, `consorcio-bb-especialista`, `consorcio-regulatorio` | `catalogar-regras` | `catalogo-regras.csv` | `1.5-regras/` |
 | 1.6 Domínios do as-is | Scripts 10–11, grupos de atualização, ciclo de vida, entidades, fronteiras | `dominios-as-is`, `db2-perfilamento` | `grupos-atualizacao`, `propor-dominios-as-is` | `grupos-atualizacao.csv`, `modelo-dominio-as-is.md` | `1.6-dominios-as-is/` |
+| 1.7 Especificação do as-is | Casos de uso (cada opção de menu, transação ou job é candidata), ciclo de vida das entidades, integrações externas, visão geral, diagramas PlantUML de sequência, estados e contexto; validação com o negócio | `requisitos-legado` | scripts `extrair_natural.py`, `extrair_generico.py`, `montar_candidatos.py`, `conferir_especificacoes.py`; `rascunhar-caso-uso` (modelo menor); `especificar-caso-uso`, `especificar-ciclo-vida`, `catalogar-integracoes`, `visao-geral-as-is` (Claude) | `caso-uso-as-is.md`, `ciclo-vida-as-is.md`, `catalogo-casos-uso.csv`, `catalogo-integracoes.csv`, `visao-geral-as-is.md` | `1.7-especificacao-as-is/` |
 | **Gate 1** | Diagnóstico e modelo do as-is aprovados | esta (`references/gates.md`) | `checar-gate` | `ata-gate.md` | `gate-1/` |
 
 Pastas relativas a `entregaveis/fase-1-analise-legado/`.
 
-Paralelismo: 1.2→1.3 (técnico) em paralelo com 1.4→1.5 (negócio). 1.6 precisa de 1.2, 1.3 e 1.4.
+Paralelismo: 1.2→1.3 (técnico) em paralelo com 1.4→1.5 (negócio). 1.6 precisa de 1.2, 1.3 e 1.4. 1.7 precisa de 1.2, 1.5 e 1.6 (os rascunhos de caso de uso podem começar logo depois das fichas da 1.2).
 
 ### Fase 2: Definição da solução (pergunta: como deve ficar e como os dados chegam lá?)
 

@@ -1,0 +1,1 @@
+id;nome;direcao(entrada|saida);meio(arquivo|MQ|CICS|web service|FTP/NDM|CALL externo|outro);identificador;sistema_parceiro;layout;frequencia;casos_uso;candidatos;onde;status(rascunho|conferido|refazer|validado|descartado);validado_por;observacao

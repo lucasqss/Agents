@@ -87,7 +87,10 @@ def conferir(caminho, fonte, meta, conhecidos):
             par_atual = None
             continue
         if l.startswith('### ') and secao.startswith('parágrafo'):
-            nome = re.sub(r'\s*\(.*\)\s*$', '', l[4:].strip()).upper()
+            nome = l[4:].strip()
+            if not nome.startswith('('):
+                nome = re.sub(r'\s*\(.*\)\s*$', '', nome)
+            nome = nome.upper()
             nome = nome.replace(' SECTION', '')
             if nome not in pars:
                 erros.append(f'{ref}: parágrafo "{nome}" não existe no módulo')
@@ -189,7 +192,7 @@ def main():
     pasta_fichas = os.path.join(inv, 'fichas-modulo')
     fila = ler_fila(os.path.join(inv, 'fila-modulos.csv'))
     if not fila:
-        sys.exit('fila-modulos.csv não encontrada: rode extrair_cobol.py antes.')
+        sys.exit('fila-modulos.csv não encontrada: rode um extrator (extrair_cobol.py, extrair_natural.py, extrair_generico.py) antes.')
     conhecidos = set()
     for nome in ('matriz-crud.csv', 'ddl-colunas.csv'):
         p = os.path.join(inv, nome)
@@ -207,7 +210,7 @@ def main():
             resumo['sem ficha'] += 1
             continue
         meta = json.load(open(meta_p, encoding='utf-8'))
-        fonte = Fonte(os.path.join(a.legado, meta['fonte']))
+        fonte = Fonte(os.path.join(a.legado, meta['fonte']), meta.get('formato'))
         if fonte.hash != meta['hash']:
             erros, modelo = ['o fonte mudou depois da extração: rode extrair_cobol.py e refaça a ficha'], ''
         else:

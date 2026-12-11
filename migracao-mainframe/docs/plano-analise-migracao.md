@@ -1,6 +1,6 @@
 # Plano da etapa de análise da migração do mainframe
 
-Etapa de análise, em modelo cascata, da migração das tabelas legadas do mainframe (Db2, COBOL, JCL) do pagamento do consórcio para o novo sistema em Java. São **duas fases**, cada uma terminada por um **gate formal**:
+Etapa de análise, em modelo cascata, da migração das tabelas legadas do mainframe (Db2, Adabas, COBOL, Natural, JCL) do pagamento do consórcio para o novo sistema em Java. São **duas fases**, cada uma terminada por um **gate formal**:
 
 - **Fase 1, Análise do legado:** o que existe hoje e como funciona.
 - **Fase 2, Definição da solução:** como deve ficar e como os dados chegam lá.
@@ -22,12 +22,12 @@ O modelo-alvo fica **fora do kit**. Para garantia total, não o coloque no repos
 
 ```
 FASE 1: ANÁLISE DO LEGADO                                 FASE 2: DEFINIÇÃO DA SOLUÇÃO
-1.1 ──┬── 1.2 ── 1.3 ──┐                                  ┌── 2.1 ── 2.2 ──┐
-      │                ├── 1.6 ── GATE 1 ─────────────────┤                ├── 2.3 ── 2.5 ── 2.6 ── GATE 2
-      └── 1.4 ── 1.5 ──┘                                  └── 2.4 ─────────┘
+1.1 ──┬── 1.2 ── 1.3 ──┐                                         ┌── 2.1 ── 2.2 ──┐
+      │                ├── 1.6 ── 1.7 ── GATE 1 ─────────────────┤                ├── 2.3 ── 2.5 ── 2.6 ── GATE 2
+      └── 1.4 ── 1.5 ──┘                                         └── 2.4 ─────────┘
 ```
 
-- 1.2 e 1.3 (técnico) andam em paralelo com 1.4 e 1.5 (negócio). A 1.6 junta as duas frentes.
+- 1.2 e 1.3 (técnico) andam em paralelo com 1.4 e 1.5 (negócio). A 1.6 junta as duas frentes. A 1.7 descreve o sistema atual em casos de uso; os rascunhos podem começar logo que as fichas da 1.2 estiverem conferidas.
 - A Fase 2 pode começar **por segmento** quando o diagnóstico daquele segmento passou no gate 1 (por exemplo, serviços antes de imóvel, na mesma ordem das passadas do event storming).
 - Dentro de cada fase, trabalhe em ciclos curtos: num legado mal documentado, descobertas tardias são inevitáveis. A baseline formal só acontece no gate.
 
@@ -39,10 +39,10 @@ FASE 1: ANÁLISE DO LEGADO                                 FASE 2: DEFINIÇÃO D
 - **Entregável:** plano da análise (`modelos/plano-analise.md`).
 
 ### 1.2 Inventário técnico
-- **Tarefas:** catalogar tabelas e copybooks (volume, chaves, índices, relacionamentos); analisar **todos os programas que gravam** as tabelas do escopo (matriz CRUD, colunas gravadas juntas, regras, cálculos, constantes); analisar os JCL e a cadeia de jobs, com frequência do agendador; listar interfaces externas.
+- **Tarefas:** catalogar tabelas, arquivos Adabas (DDM) e copybooks (volume, chaves, índices, relacionamentos); analisar **todos os programas e objetos Natural que gravam** as tabelas do escopo (matriz CRUD, colunas gravadas juntas, regras, cálculos, constantes); analisar os JCL e a cadeia de jobs, com frequência do agendador; listar interfaces externas.
 - **Responsáveis:** analistas de sistemas com apoio da sustentação do mainframe.
 - **Fluxo em camadas** (skill `cobol-jcl-analise`):
-  1. script `extrair_cobol.py`, sem LLM: matriz CRUD, layouts, jobs, cadeia de jobs, resumo mecânico e seções de cada módulo;
+  1. scripts sem LLM: `extrair_cobol.py` (COBOL, JCL, DDL: matriz CRUD, layouts, jobs, cadeia de jobs, resumo mecânico e seções de cada módulo), `extrair_natural.py` (Natural, Adabas e Natural SQL) e `extrair_generico.py` (tecnologia sem extrator próprio, descoberta durante a leitura);
   2. `/ficha-modulo`, com modelo menor: uma ficha extrativa por módulo, com linha citada;
   3. script `conferir_fichas.py`: confere as fichas e devolve as erradas;
   4. `/sintetizar-modulos`, com Claude: unidades de trabalho, grupos de atualização, regras, perguntas.
@@ -76,6 +76,40 @@ FASE 1: ANÁLISE DO LEGADO                                 FASE 2: DEFINIÇÃO D
 - **Responsáveis:** arquiteto/analista de domínio, com negócio e sustentação.
 - **Ferramentas:** skill `dominios-as-is`; prompts `/grupos-atualizacao`, `/propor-dominios-as-is`.
 - **Entregáveis:** matriz de evidências (`grupos-atualizacao.csv`) e **modelo de domínio do as-is**.
+
+### 1.7 Especificação do as-is
+- **Objetivo:** documentos de negócio do sistema **atual**, com cada afirmação ligada ao código: o que cada menu, transação e job faz, para quem, com que regras, que dados grava e que sistemas externos chama. Não é a especificação do sistema novo.
+- **Tarefas:**
+  - gerar os candidatos (`montar_candidatos.py`): cada opção de menu, transação online, job e integração vira candidato, com cadeia de chamadas, eventos em ordem de execução e esqueleto de diagrama de sequência;
+  - rascunhar um caso de uso por candidato (modelo menor, só cópia) e conferir (`conferir_especificacoes.py`);
+  - fechar os casos de uso (Claude): granularidade, nome no vocabulário do negócio, fluxos alternativos e de exceção, regras por ID do catálogo, SIS e V, passos fora do sistema, diagrama de sequência;
+  - especificar o ciclo de vida de cada entidade do as-is (estados, transições, guardas, diagrama de estados, combinações vistas nos dados);
+  - catalogar as integrações externas e escrever a visão geral do sistema atual (atores, contexto, mapa de funcionalidades, tecnologias);
+  - validar cada caso de uso e cada ciclo de vida com o negócio, em walkthrough.
+- **Responsáveis:** analista de requisitos, com negócio e sustentação.
+- **Ferramentas:** skill `requisitos-legado`; prompts `/rascunhar-caso-uso`, `/especificar-caso-uso`, `/especificar-ciclo-vida`, `/catalogar-integracoes`, `/visao-geral-as-is`.
+- **Entregáveis:** catálogo e especificações de casos de uso, ciclos de vida, catálogo de integrações, visão geral do as-is, todos com diagramas PlantUML.
+
+```plantuml
+@startuml
+title Subfase 1.7: quem faz o quê
+autonumber
+participant "Scripts\n(sem LLM)" as S
+participant "Modelo menor" as M
+participant "Claude" as C
+actor "Negócio" as N
+S -> S : extrair_cobol / extrair_natural / extrair_generico
+S -> S : montar_candidatos (candidatos, cadeias, esqueletos)
+S -> M : cadeia C-nnn + fichas conferidas
+M -> S : rascunho UC-nn (só cópia, com linha citada)
+S -> C : conferir_especificacoes (rascunho conferido)
+C -> C : especificar caso de uso, ciclo de vida, integrações, visão geral
+C -> S : conferir_especificacoes
+S -> N : documentos conferidos
+N -> C : walkthrough: correções e perguntas respondidas
+N -> N : status validado
+@enduml
+```
 
 ### Gate 1: diagnóstico do legado aprovado
 Checklist em `.github/skills/migracao-analise-metodo/references/gates.md`. Inclui a verificação de que **nenhum entregável da Fase 1 usa o vocabulário do modelo-alvo**. Prompt `/checar-gate`; ata em `modelos/ata-gate.md`.
